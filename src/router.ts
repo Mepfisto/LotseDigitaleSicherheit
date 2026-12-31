@@ -8,6 +8,7 @@ import { anruf } from './views/anruf.ts';
 import { extra } from './views/extra.ts';
 import { monatscheck } from './views/monatscheck.ts';
 import { notfall } from './views/notfall.ts';
+import { notfallblatt, vertrauensperson } from './views/vorsorge.ts';
 import { datenschutz, impressum, installieren, versprechen } from './views/seiten.ts';
 
 export const SEITEN: Record<string, (k: Kontakt | null) => Ansicht> = {
@@ -19,6 +20,8 @@ export const SEITEN: Record<string, (k: Kontakt | null) => Ansicht> = {
   extra: () => extra(),
   monatscheck: () => monatscheck(),
   notfall: () => notfall(),
+  notfallblatt: () => notfallblatt(),
+  vertrauensperson: () => vertrauensperson(),
   versprechen: () => versprechen(),
   installieren: () => installieren(),
   impressum: (k) => impressum(k),

@@ -22,6 +22,11 @@ Geprüft Ende Dezember 2026. Menüs ändern sich, daher etwa halbjährlich erneu
 | LastPass: Diebstahl 2022 | https://blog.lastpass.com/posts/2022/12/notice-of-recent-security-incident |
 | BSI und Verbraucherzentrale NRW, Dezember 2025 | https://www.verbraucherzentrale.nrw/wissen/digitale-welt/apps-und-software/10-passwortmanager-im-vergleich-113439 |
 | 2-Faktor-Methoden im Vergleich (BSI) | https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Zwei-Faktor-Authentisierung/Bewertung-2FA-Verfahren/bewertung-2fa-verfahren_node.html |
+| Bitwarden: Notfallzugriff (Premium) | https://bitwarden.com/help/emergency-access/ |
+| Proton: Notfallzugriff (Bezahlversion) | https://proton.me/support/emergency-access |
+| 1Password: Emergency Kit | https://support.1password.com/emergency-kit/ |
+| Apple: Nachlasskontakt, ohne Passwörter | https://support.apple.com/de-de/102631 |
+| Google: Kontoinaktivität-Manager | https://support.google.com/accounts/answer/3036546?hl=de |
 | Datenlecks prüfen | https://ilc.hpi.de/, https://haveibeenpwned.com/ |
 | Sperr-Notruf 116 116 | https://www.sperr-notruf.de/ |
 | Video von c't 3003 (nur Beschreibung gelesen) | https://www.heise.de/news/Mein-Umzug-auf-einen-neuen-Passwort-Manager-Open-Source-11474408.html |
@@ -41,4 +46,6 @@ Bitte auf echten Geräten nachsehen:
 - Import in „Passwörter“ am Mac
 - Deutsche Menünamen beim Import in Proton Pass, Bitwarden, 1Password und LastPass
 - Android: Weg zum Autofill-Dienst (je nach Hersteller verschieden)
+- Notfallzugriff: LastPass, ob Googles Kontoinaktivität-Manager Passwörter umfasst und ob Protons Notfallzugriff Proton Pass einschließt
+- Drucken aus der installierten App auf dem iPhone
 - iPhone: Chrome als Passwortdienst einschalten, „Wo ist?“

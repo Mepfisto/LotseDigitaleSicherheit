@@ -72,9 +72,18 @@ describe('Etappen bis zum Leuchtfeuer', () => {
 
   it('Mail, durch Finden und durch Tipps', async () => {
     oeffne('mail');
-    expect(MAILS).toHaveLength(3);
+    expect(MAILS).toHaveLength(5);
+    expect(MAILS.filter((m) => m.echt)).toHaveLength(2);
     for (const [n, m] of MAILS.entries()) {
-      expect(root.textContent).toContain(`Mail ${n + 1} von 3`);
+      expect(root.textContent).toContain(`Mail ${n + 1} von 5`);
+      expect(root.querySelector('.stelle'), 'verrät vor dem Urteil nichts').toBeNull();
+      await tippe(m.echt ? 'urteil:betrug' : 'urteil:echt'); // immer das falsche Urteil
+      expect(root.querySelector('h1')!.textContent).toBe(m.echt ? 'Diese Mail ist echt' : 'Vorsicht, das ist Betrug');
+      if (m.echt) {
+        expect(lesen().etappen).toEqual([]);
+        await tippe('weiter');
+        continue;
+      }
       const zahl = stellenVon(m).length;
       await tippe(`finden:${zahl - 1}`);
       expect(root.querySelector('.tipp')!.textContent).toContain(stellenVon(m).at(-1)!.warum);
@@ -211,6 +220,23 @@ it('löscht den Fortschritt erst nach Rückfrage', async () => {
   await tippe('frage');
   await tippe('ja');
   expect(lesen().etappen).toEqual([]);
+});
+
+it('druckt das Notfallblatt, ohne nach Geheimnissen zu fragen', async () => {
+  let gedruckt = 0;
+  window.print = () => void gedruckt++;
+  oeffne('notfallblatt');
+  expect(root.querySelector('.blatt')!.textContent).toContain('Hier nie Passwörter');
+  await tippe('drucken');
+  expect(gedruckt).toBe(1);
+});
+
+it.each(MANAGER)('Vertrauensperson passt zu %s', (m) => {
+  aendern((d) => void (d.pw.manager = m));
+  oeffne('vertrauensperson');
+  pruefe();
+  expect(root.textContent).toContain('versiegelte Umschlag');
+  if (m !== 'lastpass') expect(root.textContent).toContain(`Zusätzlich bei ${M[m].name}`);
 });
 
 it('Notfall zeigt alle Fälle', async () => {

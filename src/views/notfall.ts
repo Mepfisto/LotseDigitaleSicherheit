@@ -15,7 +15,7 @@ export function notfall(): Ansicht {
       const c = C[i];
       return html`<div class="alarm"><a href="#/">Zur Karte</a><h1>Durchatmen. Das lässt sich regeln.</h1></div><main>${c
         ? html`<h2>${c.name}</h2><p>Der Reihe nach, eins nach dem anderen:</p>${schritte(c.s)}<div class="unten">${c.geld ? html`<a class="knopf rot" href="tel:116116">116 116 anrufen</a>` : null}${knopf('zurueck', 'Etwas anderes ist passiert', 'neben')}</div>`
-        : html`<h2>Was ist passiert?</h2><div class="stapel">${C.map((x, n) => html`<button type="button" class="wahl" data-a="fall:${n}">${x.name}</button>`)}</div><div class="kasten unten"><p>Karte oder Online-Banking sperren</p><a class="nummer" href="tel:116116">116 116</a><p class="klein">Sperr-Notruf, rund um die Uhr. Aus dem deutschen Festnetz kostenlos, mobil können Gebühren anfallen. Aus dem Ausland: <a href="tel:+49116116">+49 116 116</a></p></div>`}</main>`;
+        : html`<h2>Was ist passiert?</h2><div class="stapel">${C.map((x, n) => html`<button type="button" class="wahl" data-a="fall:${n}">${x.name}</button>`)}</div><div class="kasten unten"><p>Karte oder Online-Banking sperren</p><a class="nummer" href="tel:116116">116 116</a><p class="klein">Sperr-Notruf, rund um die Uhr. Aus dem deutschen Festnetz kostenlos, mobil können Gebühren anfallen. Aus dem Ausland: <a href="tel:+49116116">+49 116 116</a></p></div><a class="knopf neben" href="#/notfallblatt">Notfallblatt zum Ausdrucken</a>`}</main>`;
     },
     aktionen: {
       fall: (n) => {

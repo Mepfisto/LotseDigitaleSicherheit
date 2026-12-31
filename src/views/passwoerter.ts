@@ -168,7 +168,9 @@ export function passwoerter(): Ansicht {
       return abschluss(
         'Passwörter',
         html`<p>Das war die längste Etappe. Ab jetzt brauchen Sie nur noch Ihr Masterpasswort.</p>
-        <p><strong>Nebeneffekt:</strong> Auf einer gefälschten Seite füllt der Passwortmanager nichts aus. Bleibt das Feld leer, schauen Sie genau hin.</p>`,
+        <p><strong>Nebeneffekt:</strong> Auf einer gefälschten Seite füllt der Passwortmanager nichts aus. Bleibt das Feld leer, schauen Sie genau hin.</p>
+        <p><strong>Noch ein Gedanke:</strong> Wer kommt an Ihre Passwörter, wenn Sie krank sind oder das Masterpasswort vergessen?</p>`,
+        html`<a class="knopf neben" href="#/vertrauensperson">Vertrauensperson festlegen</a>`,
       );
     const s = pw().schritt;
     const zu = sperre();

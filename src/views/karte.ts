@@ -5,7 +5,7 @@ import { istInstalliert } from '../install.ts';
 const STATIONEN: { id: Etappe; name: string; min: string; text: string }[] = [
   { id: 'updates', name: 'Updates', min: '5 Min.', text: 'Ihr Gerät hält sich danach selbst aktuell.' },
   { id: 'passwoerter', name: 'Passwörter', min: '45 Min.', text: 'Danach merken Sie sich nur noch ein einziges. Pausen sind jederzeit möglich.' },
-  { id: 'mail', name: 'Mails', min: '5 Min.', text: 'Üben Sie an drei Beispielen, bevor es ernst wird.' },
+  { id: 'mail', name: 'Mails', min: '10 Min.', text: 'Üben Sie an fünf Beispielen, bevor es ernst wird.' },
   { id: 'anruf', name: 'Anrufe', min: '5 Min.', text: 'Drei Probe-Anrufe, bei denen nichts passieren kann.' },
   { id: 'extra', name: 'Extra-Schutz', min: '15 Min.', text: '2-Faktor-Authentifizierung, Kopien und Bildschirmsperre.' },
 ];
@@ -52,7 +52,7 @@ export function karte(jetzt = new Date()): Ansicht {
             ? html`<p><strong>Als Nächstes: ${naechste.name}</strong><br>${naechste.text}</p><a class="knopf haupt" href="#/${naechste.id}">${begonnen ? `Weiter bei Schritt ${d.pw.schritt}` : 'Etappe beginnen'}</a>`
             : html`<p><strong>${offen ? 'Der Monats-Check ist dran' : 'Für diesen Monat ist alles erledigt'}</strong><br>${offen ? 'Fünf Minuten genügen, damit alles so bleibt.' : 'Bis zum nächsten Monat ist nichts zu tun.'}</p><a class="knopf ${offen ? 'haupt' : 'neben'}" href="#/monatscheck">Zum Monats-Check</a>`}
         </section>
-        <nav class="fuss" aria-label="Weitere Seiten"><a href="#/monatscheck">Monats-Check${naechste && offen ? ' (offen)' : ''}</a><a href="#/versprechen">Was Lotse nie sieht</a><a href="#/installieren">Als App installieren</a><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></nav>
+        <nav class="fuss" aria-label="Weitere Seiten"><a href="#/monatscheck">Monats-Check${naechste && offen ? ' (offen)' : ''}</a><a href="#/notfallblatt">Notfallblatt</a><a href="#/vertrauensperson">Vertrauensperson</a><a href="#/versprechen">Was Lotse nie sieht</a><a href="#/installieren">Als App installieren</a><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a></nav>
       </main>`;
     },
     aktionen: { hinweisZu: () => aendern((d) => void (d.hinweisZu = true)) },
