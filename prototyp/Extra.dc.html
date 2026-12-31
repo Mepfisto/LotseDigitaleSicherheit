@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lotse: Extra-Schutz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14273A}a:hover{color:#A01E63}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; background: #FFFFFF; color: #14273A; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 18px; line-height: 1.35">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600">Zur Karte</a>
+<a href="Notfall.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #A01E63; border-radius: 22px; color: #A01E63; font-size: 17px; font-weight: 600; text-decoration: none">Notfall</a>
+</header>
+<main style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 12px 20px 20px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Drei Handgriffe, die viel bewirken</h1>
+<p style="margin: 0">Die Reihenfolge ist egal. Haken Sie ab, was erledigt ist.</p>
+<div style="border-top: 1.5px solid #14273A">
+<sc-for list="{{items}}" as="t" hint-placeholder-count="3">
+<section style="border-bottom: 1.5px solid #14273A">
+<h2 style="margin: 0"><button type="button" onClick="{{t.open}}" aria-expanded="{{t.isOpen}}" style="width: 100%; min-height: 66px; padding: 6px 0; border: 0; background: transparent; color: #14273A; display: flex; align-items: center; gap: 14px; text-align: left">
+<svg aria-hidden="true" width="40" height="40" viewBox="-20 -20 40 40" style="flex-shrink: 0; overflow: visible"><sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><g><circle r="18" fill="#F9CF4F"></circle><path d="M-7 0L-2 6L8 -6" fill="none" stroke="#14273A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g></sc-if><sc-if value="{{t.todo}}" hint-placeholder-val="{{true}}"><circle r="14" fill="#FFFFFF" stroke="#14273A" stroke-width="2.5"></circle></sc-if></svg>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 21px; font-weight: 800">{{t.name}}</span><span style="font-size: 17px; font-weight: 400">{{t.why}}</span></span>
+</button></h2>
+<sc-if value="{{t.isOpen}}" hint-placeholder-val="{{true}}">
+<div style="padding: 0 0 16px; display: flex; flex-direction: column; gap: 12px">
+<ol style="margin: 0; padding: 14px 16px 14px 38px; background: #E9F3F8; border-radius: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 17px"><li>{{t.a}}</li><li>{{t.b}}</li><li>{{t.c}}</li></ol>
+<button type="button" onClick="{{t.toggle}}" style="min-height: 50px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; font-size: 18px; font-weight: 600">{{t.btn}}</button>
+</div>
+</sc-if>
+</section>
+</sc-for>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{all}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 20px; font-weight: 800">Das Leuchtfeuer „Extra-Schutz“ brennt.</p></sc-if>
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; border: 2px solid #14273A; border-radius: 12px; background: {{endBg}}; color: {{endFg}}; font-size: 19px; font-weight: 600; text-decoration: none">{{endLabel}}</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: 0, done: [] }; }
+  light() {
+    try {
+      const v = JSON.parse(localStorage.getItem('lotse-feuer'));
+      const d = Array.isArray(v) ? v : ['updates'];
+      if (!d.includes('extra')) d.push('extra');
+      localStorage.setItem('lotse-feuer', JSON.stringify(d));
+    } catch (e) {}
+  }
+  renderVals() {
+    const L = [
+      { name: 'Zweite Sicherung', why: 'Passwort allein genügt Dieben nicht mehr', a: 'Beim E-Mail-Konto anfangen, denn darüber lassen sich alle anderen zurücksetzen.', b: 'Dort unter „Sicherheit“ die „Bestätigung in zwei Schritten“ einschalten.', c: 'Die Ersatzcodes ausdrucken und zum Hauptpasswort legen.' },
+      { name: 'Sicherungskopie', why: 'Fotos und Dokumente überleben jeden Defekt', a: 'Eine externe Festplatte anschließen.', b: 'Am Mac „Time Machine“ öffnen, unter Windows nach „Sicherung“ suchen.', c: 'Danach die Festplatte wieder abziehen. So bleibt sie auch bei einem Angriff heil.' },
+      { name: 'Bildschirmsperre', why: 'Ein verlorenes Handy bleibt verschlossen', a: 'In den Einstellungen nach „Code“ oder „Bildschirmsperre“ suchen.', b: 'Mindestens sechs Ziffern wählen, kein Geburtsdatum.', c: 'Die Ortung einschalten: „Wo ist?“ bei Apple, „Mein Gerät finden“ bei Android.' }
+    ];
+    const { open, done } = this.state;
+    const all = done.length === 3;
+    return {
+      all, endBg: all ? '#14273A' : '#FFFFFF', endFg: all ? '#FFFFFF' : '#14273A', endLabel: all ? 'Zurück zur Karte' : 'Später weitermachen',
+      items: L.map((t, i) => {
+        const d = done.includes(i);
+        return { ...t, done: d, todo: !d, isOpen: open === i, btn: d ? 'Doch noch offen' : 'Erledigt',
+          open: () => this.setState({ open: open === i ? -1 : i }),
+          toggle: () => {
+            const next = d ? done.filter((x) => x !== i) : [...done, i];
+            if (next.length === 3) this.light();
+            const free = [0, 1, 2].find((x) => !next.includes(x));
+            this.setState({ done: next, open: d ? i : free === undefined ? -1 : free });
+          } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lotse: Betrug am Telefon erkennen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14273A}a:hover{color:#A01E63}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; background: #FFFFFF; color: #14273A; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 18px; line-height: 1.35">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600">Zur Karte</a>
+<a href="Notfall.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #A01E63; border-radius: 22px; color: #A01E63; font-size: 17px; font-weight: 600; text-decoration: none">Notfall</a>
+</header>
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<main style="flex: 1; display: flex; flex-direction: column; padding: 14px 0 24px">
+<div style="padding: 0 20px 16px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Was tun Sie jetzt?</h1>
+<p style="margin: 6px 0 0">Probe-Anruf {{num}} von 3. Es klingelt nicht wirklich.</p>
+</div>
+<section aria-label="Probe-Anruf" style="padding: 22px 20px 24px; background: #14273A; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" style="flex-shrink: 0"><circle cx="26" cy="26" r="26" fill="#F9CF4F"></circle><path d="M18 14l5 0 2.500 7-3.500 2.500a17 17 0 0 0 7 7l2.500-3.500 7 2.500v5a3 3 0 0 1-3 3A21 21 0 0 1 15 17a3 3 0 0 1 3-3z" fill="#14273A"></path></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 22px; font-weight: 800">{{caller}}</span><span style="font-size: 17px; color: #CBE1ED">{{display}}</span></div>
+</div>
+<p style="margin: 0; font-size: 22px; line-height: 1.35">{{quote}}</p>
+</section>
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 0">
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">Ihre Reaktion</h2>
+<sc-for list="{{answers}}" as="r" hint-placeholder-count="2">
+<button type="button" onClick="{{r.pick}}" style="min-height: 68px; padding: 12px 16px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; text-align: left; font-size: 19px; line-height: 1.3; font-weight: 600">{{r.text}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+<div aria-live="polite" style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 0">
+<h2 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800">{{verdict}}</h2>
+<p style="margin: 0">{{why}}</p>
+<p style="margin: 0; padding: 12px 16px; background: #E9F3F8; border-radius: 12px"><strong>Merksatz:</strong> {{rule}}</p>
+<button type="button" onClick="{{forward}}" style="margin-top: auto; min-height: 56px; border: 0; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600">{{forwardLabel}}</button>
+</div>
+</sc-if>
+</main>
+</sc-if>
+<sc-if value="{{finished}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 24px; background: #E9F3F8; margin-top: 12px">
+<svg aria-hidden="true" width="140" height="140" viewBox="-85 -85 170 170" style="align-self: center"><circle r="66" fill="#F9CF4F"></circle><path d="M5 -5C28 -50 54 -74 78 -78C80 -52 56 -20 5 -5Z" fill="#A01E63"></path><path d="M0 -31L8 -10.700L29.500 -9.600L12.700 4.100L18.200 25L0 13.200L-18.200 25L-12.700 4.100L-29.500 -9.600L-8 -10.700Z" fill="#14273A"></path></svg>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800">Das Leuchtfeuer „Anrufe“ brennt</h1>
+<p style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800">Nichts sagen, einfach auflegen. Das ist nicht unhöflich.</p>
+<p style="margin: 0">Schon wenige Worte können reichen, um Ihre Stimme per KI nachzuahmen. Rufen Sie danach selbst an, unter einer Nummer, die Sie schon kennen.</p>
+<h2 style="margin: 4px 0 0; font-size: 20px; font-weight: 800">Ein Familienwort vereinbaren</h2>
+<p style="margin: 0">Wählen Sie mit Ihrer Familie ein Wort, das nur Sie kennen. Fragen Sie erst danach, wenn Sie selbst angerufen haben.</p>
+<a href="Main.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600; text-decoration: none">Zurück zur Karte</a>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, choice: null }; }
+  light() {
+    try {
+      const v = JSON.parse(localStorage.getItem('lotse-feuer'));
+      const d = Array.isArray(v) ? v : ['updates'];
+      if (!d.includes('anruf')) d.push('anruf');
+      localStorage.setItem('lotse-feuer', JSON.stringify(d));
+    } catch (e) {}
+  }
+  renderVals() {
+    const C = [
+      { caller: 'Ihre Bank', display: 'Die Nummer im Display stimmt', quote: '„Auf Ihrem Konto läuft gerade eine Abbuchung über 2.400 €. Nennen Sie mir schnell die TAN, dann stoppe ich das.“',
+        answers: [['„Moment, ich lese sie Ihnen vor.“', false], ['Nichts sagen, auflegen und selbst bei der Bank anrufen.', true]],
+        why: 'Die Nummer im Display lässt sich fälschen. Mit der TAN geben Sie die Abbuchung erst frei. Sagen Sie nichts: Aus wenigen Worten kann eine KI Ihre Stimme nachahmen.', rule: 'Keine Bank fragt am Telefon nach TAN, PIN oder Passwort.' },
+      { caller: 'Technischer Support', display: 'Unbekannte Nummer', quote: '„Ihr Computer verschickt Viren. Installieren Sie bitte ein kleines Programm, dann repariere ich das für Sie.“',
+        answers: [['Nichts sagen und sofort auflegen.', true], ['„Gut, dass Sie anrufen. Wie heißt das Programm?“', false]],
+        why: 'Mit dem Programm steuert der Anrufer Ihren Computer. Echte Hersteller rufen nicht von sich aus an. Sagen Sie nichts, auch kein „Nein danke“: Ihre Stimme kann aufgezeichnet und per KI nachgeahmt werden.', rule: 'Wer ungefragt Hilfe anbietet, bekommt keinen Zugriff.' },
+      { caller: 'Ihr Kind', display: 'Neue Nummer', quote: '„Ich bin’s! Ich hatte einen Unfall und brauche sofort Geld. Bitte sag niemandem etwas.“',
+        answers: [['„Um Himmels willen, wie viel brauchst du?“', false], ['Nichts sagen, auflegen und die alte Nummer Ihres Kindes anrufen.', true]],
+        why: 'Die Stimme Ihres Kindes kann von einer KI stammen. Sagen Sie nichts, sonst liefern Sie auch Ihre eigene. Schreck und Geheimhaltung sollen Sie am Nachdenken hindern.', rule: 'Schweigen, auflegen, selbst anrufen.' }
+    ];
+    const { i, choice } = this.state;
+    const c = C[Math.min(i, 2)];
+    return {
+      num: Math.min(i, 2) + 1, playing: i < 3, finished: i >= 3, asking: choice === null, answered: choice !== null,
+      caller: c.caller, display: c.display, quote: c.quote, why: c.why, rule: c.rule,
+      answers: c.answers.map((a) => ({ text: a[0], pick: () => this.setState({ choice: a[1] }) })),
+      verdict: choice ? 'Genau richtig' : 'Darauf fallen viele herein. Gut, dass es nur eine Übung war.',
+      forwardLabel: i === 2 ? 'Etappe abschließen' : 'Nächster Anruf',
+      forward: () => { if (i === 2) this.light(); this.setState({ i: i + 1, choice: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

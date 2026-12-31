@@ -1,0 +1,14 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-30T12:00:00Z"},"title":"Lotse – digitale Sicherheit Schritt für Schritt","launch":{"view":"canvas"},"pages":[],"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"Karte (Start)","is_interactive":true},
+"Versprechen.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"Das Versprechen","is_interactive":true},
+"Updates.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"Etappe 1: Updates","is_interactive":true},
+"Passwoerter.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"Etappe 2: Passwörter","is_interactive":true},
+"Mail.dc.html":{"x":0,"y":1240,"w":390,"h":844,"title":"Etappe 3: Mails","is_interactive":true},
+"Anruf.dc.html":{"x":470,"y":1240,"w":390,"h":844,"title":"Etappe 4: Anrufe","is_interactive":true},
+"Extra.dc.html":{"x":940,"y":1240,"w":390,"h":844,"title":"Etappe 5: Extra-Schutz","is_interactive":true},
+"Monatscheck.dc.html":{"x":1410,"y":1240,"w":390,"h":844,"title":"Monats-Check","is_interactive":true},
+"Notfall.dc.html":{"x":1880,"y":1240,"w":390,"h":844,"title":"Notfall","is_interactive":true}
+},"order":["Main.dc.html","Versprechen.dc.html","Updates.dc.html","Passwoerter.dc.html","Mail.dc.html","Anruf.dc.html","Extra.dc.html","Monatscheck.dc.html","Notfall.dc.html"],"notes":{
+"t1":{"x":0,"y":-240,"text":"Ankommen und einrichten","kind":"title1","maxW":1800},
+"t2":{"x":0,"y":1000,"text":"Erkennen und dranbleiben","kind":"title1","maxW":2270}
+},"designSystems":[]}

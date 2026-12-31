@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lotse: Automatische Updates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14273A}a:hover{color:#A01E63}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; background: #FFFFFF; color: #14273A; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 18px; line-height: 1.35">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600">Zur Karte</a>
+<a href="Notfall.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #A01E63; border-radius: 22px; color: #A01E63; font-size: 17px; font-weight: 600; text-decoration: none">Notfall</a>
+</header>
+
+<sc-if value="{{isPick}}" hint-placeholder-val="{{true}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 18px 20px 24px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Welches Gerät richten wir ein?</h1>
+<p style="margin: 0">Updates schließen Lücken, durch die Angreifer hineinkommen. Am besten laufen sie von allein.</p>
+<div style="display: flex; flex-direction: column; border-top: 1.5px solid #14273A">
+<sc-for list="{{systems}}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{s.pick}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 76px; padding: 10px 4px; border: 0; border-bottom: 1.5px solid #14273A; background: transparent; color: #14273A; text-align: left">
+<span style="display: flex; flex-direction: column"><span style="font-size: 21px; font-weight: 800">{{s.name}}</span><span style="font-size: 17px">{{s.hint}}</span></span>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A01E63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+</sc-for>
+</div>
+<p style="margin: auto 0 0; font-size: 17px">Mehrere Geräte? Nehmen Sie eins nach dem anderen.</p>
+</main>
+</sc-if>
+
+<sc-if value="{{isSteps}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 18px 20px 24px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">So finden Sie den Schalter</h1>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{steps}}" as="t" hint-placeholder-count="4">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 15px; background: #14273A; color: #FFFFFF; font-weight: 800; font-size: 17px; line-height: 30px; text-align: center">{{t.n}}</span><span style="padding-top: 3px">{{t.text}}</span></li>
+</sc-for>
+</ol>
+<figure style="margin: 0; padding: 14px 16px 16px; background: #CBE1ED; border-radius: 14px">
+<figcaption style="font-size: 17px; font-weight: 600; padding-bottom: 10px">So ungefähr sieht es dort aus</figcaption>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px; background: #FFFFFF; border-radius: 10px">
+<span style="font-size: 17px">{{label}}</span>
+<svg role="img" aria-label="Schalter steht auf Ein" width="52" height="30" viewBox="0 0 52 30" style="flex-shrink: 0"><rect width="52" height="30" rx="15" fill="#14273A"></rect><circle cx="37" cy="15" r="11" fill="#FFFFFF"></circle></svg>
+</div>
+</figure>
+<p style="margin: 0; font-size: 17px">{{tip}}</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">Was sehen Sie bei sich?</h2>
+<button type="button" onClick="{{finish}}" style="min-height: 56px; border: 0; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600">Automatik ist an</button>
+<button type="button" onClick="{{help}}" style="min-height: 52px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; font-size: 19px; font-weight: 600">Ich finde es nicht</button>
+<button type="button" onClick="{{back}}" style="min-height: 44px; border: 0; background: transparent; color: #14273A; font-size: 17px; text-decoration: underline">Anderes Gerät wählen</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isHelp}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 18px 20px 24px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800">Kein Problem, das liegt nicht an Ihnen</h1>
+<p style="margin: 0">Menüs heißen je nach Hersteller und Version anders. Zwei Wege führen fast immer hin:</p>
+<h2 style="margin: 6px 0 0; font-size: 21px; font-weight: 800">Suchen statt blättern</h2>
+<p style="margin: 0">Öffnen Sie die Einstellungen. Tippen Sie dort ins Suchfeld das Wort <strong>Update</strong>.</p>
+<h2 style="margin: 6px 0 0; font-size: 21px; font-weight: 800">Jemanden dazuholen</h2>
+<p style="margin: 0">Fragen Sie eine Person, die Sie persönlich kennen. Lassen Sie nie einen Anrufer auf Ihr Gerät, auch nicht „vom Kundendienst“.</p>
+<button type="button" onClick="{{retry}}" style="margin-top: auto; min-height: 56px; border: 0; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600">Noch einmal versuchen</button>
+</main>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 20px 24px; background: #E9F3F8; margin-top: 12px">
+<svg aria-hidden="true" width="170" height="170" viewBox="-85 -85 170 170" style="align-self: center"><circle r="66" fill="#F9CF4F"></circle><path d="M5 -5C28 -50 54 -74 78 -78C80 -52 56 -20 5 -5Z" fill="#A01E63"></path><path d="M0 -31L8 -10.700L29.500 -9.600L12.700 4.100L18.200 25L0 13.200L-18.200 25L-12.700 4.100L-29.500 -9.600L-8 -10.700Z" fill="#14273A"></path></svg>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800">Das Leuchtfeuer „Updates“ brennt</h1>
+<p style="margin: 0">Ihr Gerät schließt bekannte Lücken ab jetzt selbst. Startet es dafür gelegentlich neu, ist das in Ordnung.</p>
+<p style="margin: 0"><strong>Gut zu wissen:</strong> Ein echtes Update kommt nie per Mail, Anruf oder aufspringendem Fenster im Internet.</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600; text-decoration: none">Zurück zur Karte</a>
+<button type="button" onClick="{{back}}" style="min-height: 52px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; font-size: 19px; font-weight: 600">Weiteres Gerät einrichten</button>
+</div>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 'pick', sys: 'win' }; }
+  light() {
+    try {
+      const v = JSON.parse(localStorage.getItem('lotse-feuer'));
+      const d = Array.isArray(v) ? v : ['updates'];
+      if (!d.includes('updates')) d.push('updates');
+      localStorage.setItem('lotse-feuer', JSON.stringify(d));
+    } catch (e) {}
+  }
+  renderVals() {
+    const S = {
+      win: { name: 'Windows', hint: 'PC oder Laptop', label: 'Updates erhalten, sobald sie verfügbar sind', steps: ['Unten auf das Windows-Zeichen klicken, dann auf „Einstellungen“.', 'Links „Windows Update“ wählen.', 'Steht dort „Updates fortsetzen“? Dann darauf klicken.', 'Den Schalter unten auf „Ein“ stellen.'], tip: 'Noch Windows 10? Der normale Support endete im Oktober 2025. Planen Sie den Umstieg.' },
+      mac: { name: 'Mac', hint: 'MacBook, iMac, Mac mini', label: 'macOS-Updates installieren', steps: ['Oben links auf das Apfel-Zeichen klicken, dann „Systemeinstellungen“.', '„Allgemein“ wählen, dann „Softwareupdate“.', 'Neben „Automatische Updates“ auf das kleine i klicken.', 'Alle Schalter einschalten.'], tip: 'Programme aus dem App Store haben dort einen eigenen Schalter.' },
+      ios: { name: 'iPhone oder iPad', hint: 'Geräte von Apple', label: 'Automatisch installieren', steps: ['„Einstellungen“ öffnen (das Zahnrad).', '„Allgemein“ antippen, dann „Softwareupdate“.', '„Automatische Updates“ antippen.', 'Laden und Installieren einschalten.'], tip: 'Das Update läuft nachts, wenn das Gerät am Strom und im WLAN ist.' },
+      and: { name: 'Android', hint: 'Samsung, Google, Xiaomi und andere', label: 'Automatisch über WLAN laden', steps: ['„Einstellungen“ öffnen (das Zahnrad).', '„Softwareupdate“ suchen, manchmal unter „System“.', 'Nach neuen Updates sehen und installieren.', 'Das automatische Laden einschalten.'], tip: 'Die Namen unterscheiden sich je nach Hersteller.' },
+      lin: { name: 'Linux', hint: 'Zum Beispiel Ubuntu', label: 'Sicherheitsaktualisierungen automatisch', steps: ['„Anwendungen & Aktualisierungen“ öffnen.', 'Zum Reiter „Aktualisierungen“ wechseln.', 'Bei Sicherheitsaktualisierungen „Automatisch herunterladen und installieren“ wählen.'], tip: 'Andere Linux-Systeme haben eigene Wege dafür.' }
+    };
+    const cur = S[this.state.sys], v = this.state.view;
+    const go = (view) => () => this.setState({ view });
+    return {
+      systems: Object.keys(S).map((k) => ({ name: S[k].name, hint: S[k].hint, pick: () => this.setState({ sys: k, view: 'steps' }) })),
+      steps: cur.steps.map((text, i) => ({ n: i + 1, text })), label: cur.label, tip: cur.tip,
+      isPick: v === 'pick', isSteps: v === 'steps', isHelp: v === 'help', isDone: v === 'done',
+      help: go('help'), retry: go('steps'), back: go('pick'),
+      finish: () => { this.light(); this.setState({ view: 'done' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

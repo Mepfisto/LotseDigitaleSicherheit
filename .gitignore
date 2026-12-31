@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dev-dist/
+.DS_Store
+*.local
+.env*
+.claude/
+# werden bei jedem Build erzeugt (scripts/), die Zugangsdatei kann Kontaktdaten enthalten
+public/zugang.json
+public/kalender/
+# Einzeldatei der gebauten App für die private Vorschau
+vorschau/

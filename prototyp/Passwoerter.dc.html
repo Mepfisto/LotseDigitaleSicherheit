@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lotse: Passwortmanager einrichten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14273A}a:hover{color:#A01E63}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; background: #FFFFFF; color: #14273A; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 18px; line-height: 1.35">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600">Zur Karte</a>
+<a href="Notfall.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #A01E63; border-radius: 22px; color: #A01E63; font-size: 17px; font-weight: 600; text-decoration: none">Notfall</a>
+</header>
+
+<sc-if value="{{inFlow}}" hint-placeholder-val="{{true}}">
+<div style="padding: 14px 20px 0; display: flex; flex-direction: column; gap: 6px">
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 6px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="flex: 1; height: 8px; border-radius: 4px; background: {{d.color}}"></span></sc-for>
+</div>
+<span style="font-size: 16px">Passwörter, Schritt {{num}} von 5</span>
+</div>
+</sc-if>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{true}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 12px 20px 0">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Ein Tresor für alle Passwörter</h1>
+<p style="margin: 0">Ein Passwortmanager merkt sich jedes Passwort und füllt es für Sie aus. Welche Geräte nutzen Sie?</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+<button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="min-height: 54px; padding: 8px 16px; border: 2px solid #14273A; border-radius: 12px; background: {{k.bg}}; color: {{k.fg}}; text-align: left; font-size: 19px; font-weight: 600">{{k.name}}</button>
+</sc-for>
+</div>
+<div style="padding: 14px 16px; background: #E9F3F8; border-radius: 14px">
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 800">{{recName}}</h2>
+<p style="margin: 0; font-size: 17px">{{recText}}</p>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 10px 20px 0">
+<div role="group" aria-label="Drei Methoden für das Hauptpasswort" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 48px; padding: 0 4px; border: 2px solid #14273A; border-radius: 10px; background: {{t.bg}}; color: {{t.fg}}; font-size: 17px; font-weight: 600">{{t.name}}</button>
+</sc-for>
+</div>
+<sc-if value="{{m1}}" hint-placeholder-val="{{true}}">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Sechs Wörter würfeln</h1>
+<p style="margin: 0">{{purpose}}</p>
+<div style="padding: 10px 16px; background: #CBE1ED; border-radius: 14px">
+<span style="font-size: 16px; font-weight: 600">Beispiel, bitte nicht übernehmen</span>
+<p style="margin: 4px 0 0; font-size: 24px; line-height: 1.3; font-weight: 800">Giraffe-Kaktus-Uboot-<br>Kerze-Pinguin-Klavier</p>
+</div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">So geht Diceware</h2>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 5px"><li><a href="https://theworld.com/~reinhold/diceware_german.txt" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 0; margin: -10px 0; font-weight: 800; color: #A01E63">Deutsche Diceware-Liste öffnen</a><br><span style="font-size: 16px">Führt zu theworld.com</span></li><li><strong>Mit echten Würfeln</strong> fünfmal würfeln, nicht per App. Die fünf Zahlen führen zum Wort in der Liste.</li><li>Sechsmal wiederholen, Wörter mit Bindestrich verbinden. Nur ein Zeichen oder eine Zahl? Neu würfeln.</li></ol>
+<p style="margin: 0; padding: 8px 14px; border: 2px solid #A01E63; border-radius: 12px; font-size: 17px"><strong>Hier gibt es bewusst kein Eingabefeld.</strong> Ihre Wörter gehören auf Papier.</p>
+</sc-if>
+<sc-if value="{{m2}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Eine absurde Geschichte</h1>
+<p style="margin: 0">Machen Sie aus Ihren sechs Wörtern eine Szene und stellen Sie sie sich bildlich vor.</p>
+<p style="margin: 0; padding: 18px 16px; background: #CBE1ED; border-radius: 14px; font-size: 22px; line-height: 1.5">Eine <strong style="{{word}}">Giraffe</strong> sitzt auf einem <strong style="{{word}}">Kaktus</strong> und steuert ein <strong style="{{word}}">Uboot</strong>. Mit einer <strong style="{{word}}">Kerze</strong> beleuchtet sie einen <strong style="{{word}}">Pinguin</strong>, der auf einem <strong style="{{word}}">Klavier</strong> spielt.</p>
+<button type="button" onClick="{{toggleWords}}" style="min-height: 52px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; font-size: 18px; font-weight: 600">{{hideLabel}}</button>
+<p style="margin: 0">Je absurder, gefühlvoller und ungewöhnlicher die Szene, desto leichter bleibt sie meist hängen.</p>
+</sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Der Gedächtnispalast</h1>
+<p style="margin: 0">Gehen Sie in Gedanken durch Ihre Wohnung. Jedes Wort bekommt einen festen Ort, so stimmt auch die Reihenfolge.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; background: #14273A; border-radius: 6px">
+<sc-for list="{{rooms}}" as="r" hint-placeholder-count="6">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="grid-area: {{r.area}}; min-height: 64px; padding: 6px 10px; border: 0; border-radius: 0; background: {{r.bg}}; color: #14273A; display: flex; align-items: center; gap: 10px; text-align: left"><span style="font-size: 24px; font-weight: 800">{{r.n}}</span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px">{{r.place}}</span><span style="font-size: 18px; font-weight: 800">{{r.word}}</span></span></button>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin: 0; min-height: 56px; font-size: 21px; line-height: 1.3; font-weight: 600">{{scene}}</p>
+<button type="button" onClick="{{nextRoom}}" style="min-height: 50px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; font-size: 18px; font-weight: 600">{{roomLabel}}</button>
+<p style="margin: 0; font-size: 17px"><strong>Zur Sicherheit:</strong> Legen Sie den Zettel mit den Wörtern zu Ihren wichtigen Unterlagen.</p>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 12px 20px 0">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Alte Passwörter umziehen</h1>
+<p style="margin: 0">Am Computer geht es am leichtesten. Wo sind Ihre Passwörter heute?</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{sources}}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="min-height: 46px; border: 2px solid #14273A; border-radius: 10px; background: {{q.bg}}; color: {{q.fg}}; font-size: 18px; font-weight: 600">{{q.name}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="4">
+<label style="display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1.5px solid #9DBFD1; font-size: 17px; cursor: pointer"><input type="checkbox" checked="{{m.on}}" onChange="{{m.toggle}}" style="flex-shrink: 0; width: 26px; height: 26px; margin: 0; accent-color: #14273A"><span><strong>{{m.head}}</strong> {{m.text}}</span></label>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 17px; color: #A01E63; font-weight: 600">{{moveNote}}</p>
+</main>
+</sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 13px; padding: 12px 20px 0">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Doppelte Passwörter finden</h1>
+<p style="margin: 0">Wird ein Shop gehackt, probieren Diebe dasselbe Passwort überall aus. Ihr Passwortmanager zeigt, was mehrfach vorkommt.</p>
+<p style="margin: 0; padding: 12px 16px; background: #E9F3F8; border-radius: 14px">Suchen Sie dort nach <strong>{{auditName}}</strong>.</p>
+<h2 style="margin: 2px 0 0; font-size: 20px; font-weight: 800">In dieser Reihenfolge ändern</h2>
+<ol style="margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 4px"><li>E-Mail-Konto</li><li>Bank und Bezahldienste</li><li>Shops mit hinterlegter Karte</li><li>Alles andere nach und nach</li></ol>
+<h2 style="margin: 2px 0 0; font-size: 20px; font-weight: 800">Kostet die Prüfung extra?</h2>
+<p style="margin: 0; font-size: 17px">Bei manchen Anbietern ja. Ein einzelner Monat reicht für das Aufräumen. Achten Sie vor dem Kauf auf die Laufzeit, denn einige verkaufen nur ganze Jahre. Kündigen Sie am besten gleich danach.</p>
+</main>
+</sc-if>
+
+<sc-if value="{{s5}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 12px 20px 0">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Ist etwas von Ihnen im Umlauf?</h1>
+<p style="margin: 0">Bei Einbrüchen in Firmen werden Zugangsdaten gestohlen. So erfahren Sie, ob Ihre dabei sind.</p>
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">Im Passwortmanager</h2>
+<p style="margin: 0">Dieselbe Prüfung wie eben meldet auch bekannte Datenlecks.</p>
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">Mit Ihrer Mail-Adresse</h2>
+<p style="margin: 0">Der <strong>Identity Leak Checker</strong> des Hasso-Plattner-Instituts schickt Ihnen das Ergebnis per Mail. Er fragt nur nach der Adresse, nie nach einem Passwort.</p>
+<div style="padding: 14px 16px; background: #E9F3F8; border-radius: 14px">
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 800">Treffer? Ruhig bleiben.</h2>
+<p style="margin: 0; font-size: 17px">Das ist häufig und lässt sich beheben: Passwort bei diesem Dienst ändern, und überall, wo Sie dasselbe benutzt haben.</p>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{inFlow}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 10px; padding: 16px 20px 24px">
+<sc-if value="{{hasBack}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{prev}}" style="min-height: 56px; padding: 0 20px; border: 2px solid #14273A; border-radius: 12px; background: #FFFFFF; color: #14273A; font-size: 19px; font-weight: 600">Zurück</button></sc-if>
+<button type="button" onClick="{{nextStep}}" disabled="{{blocked}}" style="flex: 1; min-height: 56px; border: 0; border-radius: 12px; background: {{nextBg}}; color: {{nextFg}}; font-size: 19px; font-weight: 600">{{nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 20px 24px; background: #E9F3F8; margin-top: 12px">
+<svg aria-hidden="true" width="170" height="170" viewBox="-85 -85 170 170" style="align-self: center"><circle r="66" fill="#F9CF4F"></circle><path d="M5 -5C28 -50 54 -74 78 -78C80 -52 56 -20 5 -5Z" fill="#A01E63"></path><path d="M0 -31L8 -10.700L29.500 -9.600L12.700 4.100L18.200 25L0 13.200L-18.200 25L-12.700 4.100L-29.500 -9.600L-8 -10.700Z" fill="#14273A"></path></svg>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800">Das Leuchtfeuer „Passwörter“ brennt</h1>
+<p style="margin: 0">Das war die längste Etappe. Ab jetzt brauchen Sie nur noch Ihr Hauptpasswort.</p>
+<p style="margin: 0"><strong>Nebeneffekt:</strong> Auf einer gefälschten Seite füllt der Passwortmanager nichts aus. Bleibt das Feld leer, schauen Sie genau hin.</p>
+<a href="Main.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600; text-decoration: none">Zurück zur Karte</a>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 1, kind: 'mix', src: 'Chrome', ticks: {}, tab: 0, room: 0, hidden: false }; }
+  light() {
+    try {
+      const v = JSON.parse(localStorage.getItem('lotse-feuer'));
+      const d = Array.isArray(v) ? v : ['updates'];
+      if (!d.includes('passwoerter')) d.push('passwoerter');
+      localStorage.setItem('lotse-feuer', JSON.stringify(d));
+    } catch (e) {}
+  }
+  renderVals() {
+    const { step, kind, src, ticks, tab, room, hidden } = this.state;
+    const sel = (on) => ({ on, bg: on ? '#14273A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14273A' });
+    const K = {
+      apple: { name: 'Nur Apple', rec: 'Passend: Passwörter von Apple', text: 'Ist auf aktuellen Geräten schon dabei und kostet nichts.', audit: '„Sicherheit“' },
+      google: { name: 'Nur Android und Chrome', rec: 'Passend: Google Passwortmanager', text: 'Ist schon dabei und kostet nichts. Schalten Sie zusätzlich eine eigene Passphrase ein, dann kann auch Google nicht mitlesen.', audit: '„Passwortcheck“' },
+      mix: { name: 'Gemischt', rec: 'Passend: ein unabhängiger Anbieter', text: 'Zum Beispiel 1Password oder Bitwarden. Beide laufen auf allen Systemen. Laden Sie die App nur aus dem offiziellen Store.', audit: '„Watchtower“ (1Password) oder „Berichte“ (Bitwarden)' }
+    };
+    const X = {
+      Chrome: 'Google Passwortmanager öffnen, „Einstellungen“, dann „Passwörter exportieren“.',
+      Safari: 'Am Mac die App „Passwörter“ öffnen, oben „Ablage“, dann alle Passwörter exportieren.',
+      Firefox: 'Im Menü „Passwörter“ öffnen, dann drei Punkte, dann „exportieren“.',
+      Edge: 'Einstellungen, „Passwörter“, dann drei Punkte, dann „exportieren“.'
+    };
+    const T = [['Herausholen.', X[src]], ['Hineinlegen.', 'Im neuen Passwortmanager „Importieren“ wählen und die Datei angeben.'], ['Ausprobieren.', 'Mit zwei Konten anmelden. Klappt es?'], ['Datei löschen.', 'Auch aus dem Papierkorb. In ihr steht alles offen lesbar.']];
+    const R = [
+      ['Wohnungstür', 'Giraffe', 'Eine Giraffe steckt ihren Kopf durch die Tür.', '1 / 1'],
+      ['Flur', 'Kaktus', 'Der gesamte Boden ist voller Kakteen.', '1 / 2'],
+      ['Badezimmer', 'Uboot', 'In der Badewanne schwimmt ein Uboot.', '2 / 2'],
+      ['Küche', 'Kerze', 'Im Kühlschrank brennt eine riesige Kerze.', '2 / 1'],
+      ['Wohnzimmer', 'Pinguin', 'Ein Pinguin sitzt auf dem Sofa.', '3 / 1'],
+      ['Schlafzimmer', 'Klavier', 'Auf dem Bett steht ein Klavier.', '3 / 2']
+    ];
+    const allDone = T.every((_, i) => ticks[i]);
+    const blocked = step === 3 && !allDone;
+    return {
+      num: step, inFlow: step < 6, isDone: step === 6,
+      s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+      dots: [1, 2, 3, 4, 5].map((n) => ({ color: n <= step ? '#A01E63' : '#CBE1ED' })),
+      kinds: ['apple', 'google', 'mix'].map((k) => ({ name: K[k].name, ...sel(k === kind), pick: () => this.setState({ kind: k }) })),
+      recName: K[kind].rec, recText: K[kind].text, auditName: K[kind].audit,
+      sources: Object.keys(X).map((n) => ({ name: n, ...sel(n === src), pick: () => this.setState({ src: n, ticks: {} }) })),
+      moves: T.map((t, i) => ({ head: t[0], text: t[1], on: !!ticks[i], toggle: () => this.setState({ ticks: { ...ticks, [i]: !ticks[i] } }) })),
+      moveNote: allDone ? 'Alles umgezogen, nichts liegt offen herum.' : 'Der letzte Punkt ist der wichtigste.',
+      m1: tab === 0, m2: tab === 1, m3: tab === 2,
+      tabs: ['Würfeln', 'Geschichte', 'Rundgang'].map((name, i) => ({ name, ...sel(i === tab), pick: () => this.setState({ tab: i }) })),
+      purpose: kind === 'apple' ? 'Bei Apple öffnet Ihr Gerätecode den Tresor. Die sechs Wörter schützen das Apple-Konto dahinter.' : 'Das Masterpasswort öffnet Ihren Tresor. Am besten wählt es der Zufall.',
+      word: hidden ? { color: 'transparent', background: '#FFFFFF', borderBottom: '3px solid #A01E63', borderRadius: '4px' } : { color: '#A01E63' },
+      hideLabel: hidden ? 'Wörter wieder zeigen' : 'Selbst testen: Wörter verdecken',
+      toggleWords: () => this.setState({ hidden: !hidden }),
+      rooms: R.map((x, i) => ({ n: i + 1, place: x[0], word: x[1], area: x[3], on: i === room, bg: i === room ? '#F9CF4F' : '#FFFFFF', pick: () => this.setState({ room: i }) })),
+      scene: R[room][2],
+      roomLabel: room === 5 ? 'Rundgang wiederholen' : 'Weiter zu Ort ' + (room + 2) + ': ' + R[room + 1][0],
+      nextRoom: () => this.setState({ room: (room + 1) % 6 }),
+      blocked, nextBg: blocked ? '#D9E1E6' : '#14273A', nextFg: blocked ? '#4A5A68' : '#FFFFFF',
+      nextLabel: blocked ? 'Erst alles abhaken' : step === 2 ? ['Zur Geschichte', 'Zum Rundgang', 'Kann ich mir merken'][tab] : step === 5 ? 'Etappe abschließen' : 'Weiter',
+      hasBack: step > 1,
+      prev: () => this.setState(step === 2 && tab > 0 ? { tab: tab - 1 } : { step: step - 1 }),
+      nextStep: () => { if (blocked) return; if (step === 2 && tab < 2) { this.setState({ tab: tab + 1 }); return; } if (step === 5) this.light(); this.setState({ step: step + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

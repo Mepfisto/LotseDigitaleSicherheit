@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lotse: Ihre Karte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14273A}a:hover{color:#A01E63}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; background: #FFFFFF; color: #14273A; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 18px; line-height: 1.35">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0">
+<span style="font-size: 20px; font-weight: 800">Lotse</span>
+<a href="Notfall.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #A01E63; border-radius: 22px; color: #A01E63; font-size: 17px; font-weight: 600; text-decoration: none">Notfall</a>
+</header>
+<div style="padding: 10px 20px 16px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance">{{headline}}</h1>
+<p style="margin: 6px 0 0; font-size: 18px">{{subline}}</p>
+</div>
+<nav aria-label="Ihre Etappen" style="position: relative; width: 390px; height: 376px; flex-shrink: 0; background: #E9F3F8">
+<svg aria-hidden="true" width="390" height="376" viewBox="0 0 390 376" style="position: absolute; inset: 0; display: block">
+<path d="M0 0H176C150 34 96 30 74 62C52 96 66 128 40 156C24 174 10 172 0 180Z" fill="#CBE1ED"></path>
+<path d="M390 160C352 176 344 214 356 246C366 276 330 300 290 306C250 312 236 344 232 376H390Z" fill="#CBE1ED"></path>
+<path d="M0 0H126C108 24 66 22 46 50C28 78 40 104 20 126C12 136 6 138 0 140Z" fill="#EFDDA6" stroke="#8A7434" stroke-width="1.5"></path>
+<path d="M390 204C376 216 374 232 380 250C388 282 356 318 312 324C280 328 268 348 264 376H390Z" fill="#EFDDA6" stroke="#8A7434" stroke-width="1.5"></path>
+<path d="M0 214C40 206 70 180 84 140C98 104 150 80 214 60" fill="none" stroke="#9DBFD1" stroke-width="1.2"></path>
+<path d="M190 376C196 330 226 296 272 284C316 272 326 250 318 214C310 176 340 146 390 128" fill="none" stroke="#9DBFD1" stroke-width="1.2"></path>
+<path d="M44 326C100 330 130 262 176 254C214 246 120 206 76 190C60 160 180 160 212 126C232 100 150 76 112 52" fill="none" stroke="#A01E63" stroke-width="2.5" stroke-dasharray="9 7"></path>
+<g stroke="#14273A" stroke-width="1.5" fill="none" transform="translate(344 52)"><circle r="24"></circle><path d="M0 -32V32M-32 0H32"></path><path d="M0 -24L6 0L0 24L-6 0Z" fill="#14273A"></path></g>
+</svg>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="5">
+<a href="{{s.href}}" style="position: absolute; left: {{s.x}}; top: {{s.y}}; display: flex; align-items: center; gap: 6px; min-height: 52px; text-decoration: none; color: #14273A">
+<svg aria-hidden="true" width="52" height="52" viewBox="-26 -26 52 52" style="flex-shrink: 0; overflow: visible">
+<sc-if value="{{s.lit}}" hint-placeholder-val="{{false}}"><g><circle r="24" fill="#F9CF4F"></circle><path d="M2 -2C10 -20 20 -26 27 -27C28 -19 20 -8 2 -2Z" fill="#A01E63"></path><path d="M0 -11L2.8 -3.8L10.5 -3.4L4.5 1.5L6.5 9L0 4.7L-6.5 9L-4.5 1.5L-10.5 -3.4L-2.8 -3.8Z" fill="#14273A"></path></g></sc-if>
+<sc-if value="{{s.next}}" hint-placeholder-val="{{false}}"><g><circle r="18" fill="#FFFFFF" stroke="#A01E63" stroke-width="4"></circle><circle r="7" fill="#A01E63"></circle></g></sc-if>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{true}}"><circle r="13" fill="#FFFFFF" stroke="#14273A" stroke-width="2.5"></circle></sc-if>
+</svg>
+<span style="display: flex; flex-direction: column; padding: 3px 8px; border-radius: 6px; background: #FFFFFF; line-height: 1.2"><span style="font-size: 18px; font-weight: 800">{{s.name}}</span><span style="font-size: 15px">{{s.note}}</span></span>
+</a>
+</sc-for>
+</nav>
+<section style="padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 18px"><strong style="font-weight: 800">{{nextTitle}}</strong><br>{{nextText}}</p>
+<a href="{{nextHref}}" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 20px; font-weight: 600; text-decoration: none">{{nextButton}}</a>
+</section>
+<footer style="margin-top: auto; padding: 0 20px 14px; display: flex; justify-content: space-between; gap: 12px; font-size: 17px">
+<a href="Monatscheck.dc.html" style="display: flex; align-items: center; min-height: 44px">Monats-Check</a>
+<a href="Versprechen.dc.html" style="display: flex; align-items: center; min-height: 44px">Was Lotse nie sieht</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let done = ['updates'];
+    try { const v = JSON.parse(localStorage.getItem('lotse-feuer')); if (Array.isArray(v)) done = v; } catch (e) {}
+    this.state = { done };
+  }
+  renderVals() {
+    const all = [
+      { id: 'updates', name: 'Updates', min: '5 Min.', x: '14px', y: '300px', href: 'Updates.dc.html', text: 'Ihr Gerät hält sich danach selbst aktuell.' },
+      { id: 'passwoerter', name: 'Passwörter', min: '25 Min.', x: '156px', y: '226px', href: 'Passwoerter.dc.html', text: 'Danach merken Sie sich nur noch ein einziges.' },
+      { id: 'mail', name: 'Mails', min: '5 Min.', x: '44px', y: '160px', href: 'Mail.dc.html', text: 'Üben Sie an einem Beispiel, bevor es ernst wird.' },
+      { id: 'anruf', name: 'Anrufe', min: '5 Min.', x: '196px', y: '98px', href: 'Anruf.dc.html', text: 'Ein Probe-Anruf, bei dem nichts passieren kann.' },
+      { id: 'extra', name: 'Extra-Schutz', min: '15 Min.', x: '86px', y: '26px', href: 'Extra.dc.html', text: 'Zweite Sicherung, Kopien und Bildschirmsperre.' }
+    ];
+    const done = this.state.done;
+    const next = all.find((s) => !done.includes(s.id));
+    const count = all.filter((s) => done.includes(s.id)).length;
+    const stops = all.map((s) => {
+      const lit = done.includes(s.id), isNext = !!next && next.id === s.id;
+      return { ...s, lit, next: isNext, open: !lit && !isNext, note: lit ? 'Erledigt' : isNext ? 'Jetzt dran, ' + s.min : s.min };
+    });
+    return {
+      stops,
+      headline: !next ? 'Alle fünf Leuchtfeuer brennen' : count === 0 ? 'Fünf Etappen bis zum sicheren Hafen' : count === 1 ? 'Ihr erstes Leuchtfeuer brennt' : count + ' von 5 Leuchtfeuern brennen',
+      subline: !next ? 'Ihre Geräte sind gut geschützt.' : 'Noch ' + (5 - count) + (5 - count === 1 ? ' Etappe' : ' Etappen') + ', in Ihrem Tempo.',
+      nextTitle: next ? 'Als Nächstes: ' + next.name : 'Einmal im Monat nachsehen',
+      nextText: next ? next.text : 'Fünf Minuten genügen, damit alles so bleibt.',
+      nextButton: next ? 'Etappe beginnen' : 'Zum Monats-Check',
+      nextHref: next ? next.href : 'Monatscheck.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

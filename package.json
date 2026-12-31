@@ -1,0 +1,21 @@
+{
+  "name": "lotse-digitale-sicherheit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/vorbereiten.ts && vite",
+    "build": "tsc --noEmit && node scripts/vorbereiten.ts && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.1.12"
+  }
+}

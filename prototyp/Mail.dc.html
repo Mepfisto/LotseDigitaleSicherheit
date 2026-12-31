@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lotse: Verdächtige Mails erkennen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14273A}a:hover{color:#A01E63}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column; background: #FFFFFF; color: #14273A; font-family: 'Atkinson Hyperlegible Next', Verdana, sans-serif; font-size: 18px; line-height: 1.35">
+<header style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 0">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600">Zur Karte</a>
+<a href="Notfall.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid #A01E63; border-radius: 22px; color: #A01E63; font-size: 17px; font-weight: 600; text-decoration: none">Notfall</a>
+</header>
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 14px 0 24px">
+<div style="padding: 0 20px">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em">Vier Dinge stimmen hier nicht</h1>
+<p style="margin: 6px 0 0">Tippen Sie an, was Ihnen komisch vorkommt.</p>
+</div>
+<article aria-label="Übungs-Mail" style="padding: 16px 20px 18px; background: #CBE1ED; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 16px; font-weight: 600">Übung, keine echte Mail</span>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 4px">
+<button type="button" onClick="{{a.pick}}" aria-pressed="{{a.found}}" style="min-height: 52px; padding: 6px 10px; border: 2px solid {{a.line}}; border-radius: 8px; background: {{a.bg}}; color: #14273A; text-align: left; font-size: 17px; line-height: 1.3"><strong>Nordpaket Kundenservice</strong><br>info@nordpakket-zoll.example</button>
+<span style="padding: 6px 12px; font-size: 19px; font-weight: 800">Ihr Paket wartet!</span>
+<button type="button" onClick="{{b.pick}}" aria-pressed="{{b.found}}" style="min-height: 44px; padding: 6px 10px; border: 2px solid {{b.line}}; border-radius: 8px; background: {{b.bg}}; color: #14273A; text-align: left; font-size: 17px">Sehr geehrter Kunde,</button>
+<span style="padding: 2px 12px; font-size: 17px">Ihre Sendung konnte nicht zugestellt werden. Es fehlen 1,99 € Zollgebühr.</span>
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.found}}" style="min-height: 44px; padding: 6px 10px; border: 2px solid {{c.line}}; border-radius: 8px; background: {{c.bg}}; color: #14273A; text-align: left; font-size: 17px; line-height: 1.3">Zahlen Sie innerhalb von 12 Stunden, sonst wird das Paket vernichtet.</button>
+<button type="button" onClick="{{d.pick}}" aria-pressed="{{d.found}}" style="min-height: 48px; padding: 6px 10px; border: 2px solid {{d.line}}; border-radius: 8px; background: {{d.bg}}; color: #14273A; text-align: left; font-size: 17px; font-weight: 600; text-decoration: underline">Jetzt mit Karte bezahlen</button>
+</div>
+</article>
+<section aria-live="polite" style="padding: 0 20px; min-height: 112px">
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 800">{{tipHead}}</h2>
+<p style="margin: 0">{{tipText}}</p>
+</section>
+<div style="margin-top: auto; padding: 0 20px">
+<button type="button" onClick="{{action}}" style="width: 100%; min-height: 56px; border: 2px solid #14273A; border-radius: 12px; background: {{btnBg}}; color: {{btnFg}}; font-size: 19px; font-weight: 600">{{btn}}</button>
+</div>
+</main>
+</sc-if>
+<sc-if value="{{finished}}" hint-placeholder-val="{{false}}">
+<main style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 24px; background: #E9F3F8; margin-top: 12px">
+<svg aria-hidden="true" width="140" height="140" viewBox="-85 -85 170 170" style="align-self: center"><circle r="66" fill="#F9CF4F"></circle><path d="M5 -5C28 -50 54 -74 78 -78C80 -52 56 -20 5 -5Z" fill="#A01E63"></path><path d="M0 -31L8 -10.700L29.500 -9.600L12.700 4.100L18.200 25L0 13.200L-18.200 25L-12.700 4.100L-29.500 -9.600L-8 -10.700Z" fill="#14273A"></path></svg>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.12; font-weight: 800">Das Leuchtfeuer „Mails“ brennt</h1>
+<p style="margin: 0">Im Alltag reicht eine einzige Gewohnheit:</p>
+<p style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 800">Nie über den Link in der Mail. Immer selbst hingehen.</p>
+<p style="margin: 0">Öffnen Sie die App oder tippen Sie die Adresse selbst ein. Ist etwas dran, steht es dort auch.</p>
+<p style="margin: 0"><strong>Gute Fälschungen haben keine Fehler mehr.</strong> Sauberes Deutsch und ein echtes Logo beweisen nichts. Das gilt auch für SMS und WhatsApp.</p>
+<a href="Main.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #14273A; color: #FFFFFF; font-size: 19px; font-weight: 600; text-decoration: none">Zurück zur Karte</a>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { found: [], last: null, end: false }; }
+  light() {
+    try {
+      const v = JSON.parse(localStorage.getItem('lotse-feuer'));
+      const d = Array.isArray(v) ? v : ['updates'];
+      if (!d.includes('mail')) d.push('mail');
+      localStorage.setItem('lotse-feuer', JSON.stringify(d));
+    } catch (e) {}
+  }
+  renderVals() {
+    const { found, last, end } = this.state;
+    const T = {
+      a: ['Der Absender passt nicht', 'Der Name sieht echt aus, die Adresse dahinter nicht: „pakket“ mit zwei k und eine fremde Endung.'],
+      b: ['Die Anrede ist allgemein', 'Wer Sie als Kunden kennt, nennt meist Ihren Namen. Allein ist das aber noch kein Beweis.'],
+      c: ['Der Zeitdruck ist Absicht', 'Wer sich beeilt, prüft nicht. Je eiliger es klingt, desto mehr Zeit dürfen Sie sich lassen.'],
+      d: ['Der Knopf ist die Falle', 'Er führt zu einer nachgebauten Seite. Dort geht es um Ihre Kartendaten, nicht um 1,99 €.']
+    };
+    const spot = (k) => {
+      const on = found.includes(k);
+      return { found: on, bg: on ? '#F9CF4F' : '#FFFFFF', line: last === k ? '#A01E63' : on ? '#F9CF4F' : '#FFFFFF', pick: () => this.setState({ last: k, found: on ? found : [...found, k] }) };
+    };
+    const all = found.length === 4;
+    return {
+      a: spot('a'), b: spot('b'), c: spot('c'), d: spot('d'),
+      playing: !end, finished: end,
+      tipHead: last ? T[last][0] : 'Lassen Sie sich Zeit',
+      tipText: last ? T[last][1] : 'Hier kann nichts passieren. Auch der Knopf in der Mail ist nur nachgebaut.',
+      btn: all ? 'Alle vier gefunden, weiter' : found.length + ' von 4 gefunden. Tipp zeigen',
+      btnBg: all ? '#14273A' : '#FFFFFF', btnFg: all ? '#FFFFFF' : '#14273A',
+      action: () => {
+        if (all) { this.light(); this.setState({ end: true }); return; }
+        const n = ['a', 'b', 'c', 'd'].find((k) => !found.includes(k));
+        this.setState({ last: n, found: [...found, n] });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
