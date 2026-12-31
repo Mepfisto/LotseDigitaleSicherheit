@@ -1,0 +1,30 @@
+# Monatliche Update-Vorschläge als Pull Request. Nichts wird von selbst übernommen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Ganz frische Versionen abwarten: Manipulierte Pakete fallen meist in den ersten Tagen auf.
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # Vitest 5 läuft in der abgeschotteten Entwicklungsumgebung nicht, siehe README.
+      - dependency-name: vitest
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci

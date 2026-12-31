@@ -67,6 +67,13 @@ Die Kontaktdaten stehen nie im Repository und liegen auf der Seite nur verschlü
 - **Code ändern:** Secret `SITE_PASSWORD` ändern und die Action starten. Gemerkte Geräte fragen dann neu.
 - **Für alle öffnen:** unter „Variables“ `ZUGANG_OFFEN` = `true` anlegen und die Action starten. Ab dann sind Impressum und Seite öffentlich und für Suchmaschinen freigegeben. Vorher Impressum und Datenschutz rechtlich prüfen.
 
+## Aktuell halten
+
+Dependabot schlägt einmal im Monat Updates als Pull Request vor. Der Workflow „Prüfen“ testet jeden Vorschlag. Ist er grün, können Sie den Pull Request übernehmen, danach wird automatisch veröffentlicht.
+
+- **`overrides` in `package.json`:** hebt `glob` für `workbox-build` an, weil die dort verlangte Version bekannte Schwachstellen hat. Der Eintrag kann weg, sobald `npm audit` auch ohne ihn nichts meldet.
+- **Vitest bleibt auf Version 4:** Version 5 schreibt eine Datei, die eine abgeschottete Entwicklungsumgebung sperren kann.
+
 ## Nach der ersten Veröffentlichung auf echten Geräten prüfen
 
 - [ ] iPhone: Code eingeben, über „Teilen“ installieren, in der App erneut Code eingeben
