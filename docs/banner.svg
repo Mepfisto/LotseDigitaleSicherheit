@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+  <title id="t">Lotse – digitale Sicherheit</title>
+  <desc id="d">Eine Seekarte mit fünf Etappen: Updates, Passwörter, Mails, Anrufe und Extra-Schutz. In fünf Etappen zum sicheren Hafen. mepfisto.github.io/LotseDigitaleSicherheit</desc>
+  <defs><clipPath id="rand"><rect width="1280" height="400" rx="28"/></clipPath></defs>
+
+  <g clip-path="url(#rand)">
+    <rect width="1280" height="400" fill="#E9F3F8"/>
+    <!-- Seekarte: Flachwasser, Land, Tiefenlinien -->
+    <path d="M1280 0H900C930 40 1010 34 1060 40C1130 48 1150 100 1178 150C1200 190 1236 204 1280 206Z" fill="#CBE1ED"/>
+    <path d="M1280 400H1040C1060 366 1110 372 1150 352C1196 330 1220 300 1280 296Z" fill="#CBE1ED"/>
+    <path d="M1280 0H1010C1040 22 1110 14 1150 40C1190 66 1192 118 1222 140C1240 153 1262 156 1280 156Z" fill="#EFDDA6" stroke="#8A7434" stroke-width="2"/>
+    <path d="M1280 400H1112C1134 382 1168 386 1196 370C1226 352 1240 336 1280 334Z" fill="#EFDDA6" stroke="#8A7434" stroke-width="2"/>
+    <g fill="none" stroke="#9DBFD1" stroke-width="1.6">
+      <path d="M690 0C720 70 800 96 880 92C960 88 990 120 1010 170"/>
+      <path d="M660 400C690 372 700 300 690 240C684 200 700 170 740 150"/>
+    </g>
+    <!-- Kurs -->
+    <path d="M742 322C790 322 800 232 856 232C912 232 896 312 950 312C1010 312 996 206 1046 206C1086 206 1060 118 1096 108" fill="none" stroke="#A01E63" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12"/>
+    <!-- Kompassrose -->
+    <g transform="translate(780 92)" fill="none" stroke="#14273A" stroke-width="2"><circle r="32"/><path d="M0 -44V44M-44 0H44"/><path d="M0 -32L8 0L0 32L-8 0Z" fill="#14273A"/></g>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="692" y="354" width="100" height="30" rx="7" fill="#FFFFFF"/><text x="742" y="375" text-anchor="middle" font-size="18" font-weight="700" fill="#14273A">Updates</text>
+    <rect x="792" y="264" width="128" height="30" rx="7" fill="#FFFFFF"/><text x="856" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#14273A">Passwörter</text>
+    <rect x="914" y="344" width="72" height="30" rx="7" fill="#FFFFFF"/><text x="950" y="365" text-anchor="middle" font-size="18" font-weight="700" fill="#14273A">Mails</text>
+    <rect x="1004" y="238" width="84" height="30" rx="7" fill="#FFFFFF"/><text x="1046" y="259" text-anchor="middle" font-size="18" font-weight="700" fill="#14273A">Anrufe</text>
+    <rect x="1025" y="140" width="142" height="30" rx="7" fill="#FFFFFF"/><text x="1096" y="161" text-anchor="middle" font-size="18" font-weight="700" fill="#14273A">Extra-Schutz</text>
+    <g transform="translate(742 322)"><circle r="25" fill="#F9CF4F"/><path d="M2 -2C10 -20 20 -29 31 -31C32 -20 22 -8 2 -2Z" fill="#A01E63"/><path d="M0 -11.7L3 -4L11.2 -3.6L4.8 1.6L6.9 9.5L0 5L-6.9 9.5L-4.8 1.6L-11.2 -3.6L-3 -4Z" fill="#14273A"/></g>
+    <g transform="translate(856 232)"><circle r="25" fill="#F9CF4F"/><path d="M2 -2C10 -20 20 -29 31 -31C32 -20 22 -8 2 -2Z" fill="#A01E63"/><path d="M0 -11.7L3 -4L11.2 -3.6L4.8 1.6L6.9 9.5L0 5L-6.9 9.5L-4.8 1.6L-11.2 -3.6L-3 -4Z" fill="#14273A"/></g>
+    <g transform="translate(950 312)"><circle r="19" fill="#FFFFFF" stroke="#A01E63" stroke-width="5"/><circle r="8" fill="#A01E63"/></g>
+    <circle cx="1046" cy="206" r="14" fill="#FFFFFF" stroke="#14273A" stroke-width="3"/>
+    <circle cx="1096" cy="108" r="14" fill="#FFFFFF" stroke="#14273A" stroke-width="3"/>
+
+    <!-- Logo und Text -->
+    <g transform="translate(126 138)"><circle r="42" fill="#F9CF4F"/><path d="M3 -3C18 -32 34 -47 50 -50C51 -33 36 -13 3 -3Z" fill="#A01E63"/><path d="M0 -19.7L5.1 -6.8L18.8 -6.1L8.1 2.6L11.6 15.9L0 8.4L-11.6 15.9L-8.1 2.6L-18.8 -6.1L-5.1 -6.8Z" fill="#14273A"/></g>
+    <text x="196" y="164" font-size="72" font-weight="800" fill="#14273A" letter-spacing="-2">Lotse</text>
+    <text x="82" y="236" font-size="30" font-weight="700" fill="#14273A">In fünf Etappen zum sicheren Hafen.</text>
+    <text x="82" y="276" font-size="22" fill="#14273A">Zeigt den Weg und fragt nie nach Ihren Passwörtern.</text>
+    <rect x="80" y="312" width="478" height="46" rx="23" fill="#14273A"/>
+    <text x="319" y="342" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">mepfisto.github.io/LotseDigitaleSicherheit</text>
+  </g>
+</svg>

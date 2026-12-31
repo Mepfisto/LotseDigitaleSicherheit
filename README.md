@@ -1,3 +1,20 @@
+<p align="center">
+  <a href="https://mepfisto.github.io/LotseDigitaleSicherheit/">
+    <img src="docs/banner.svg" alt="Lotse – In fünf Etappen zum sicheren Hafen" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://mepfisto.github.io/LotseDigitaleSicherheit/"><strong>🧭 Zur Web-App: mepfisto.github.io/LotseDigitaleSicherheit</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Mepfisto/LotseDigitaleSicherheit/actions/workflows/deploy.yml"><img src="https://github.com/Mepfisto/LotseDigitaleSicherheit/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
+  <a href="https://mepfisto.github.io/LotseDigitaleSicherheit/"><img src="https://img.shields.io/badge/Web--App-Testphase-F9CF4F?logo=googlechrome&logoColor=white" alt="Web-App: Testphase"></a>
+  <a href="#was-die-sperre-schützt"><img src="https://img.shields.io/badge/Zugang-mit%20Code-14273A" alt="Zugang: mit Code"></a>
+  <a href="docs/quellen.md"><img src="https://img.shields.io/badge/Anleitungen-Quellen-A01E63" alt="Anleitungen: Quellen"></a>
+</p>
+
 # Lotse – digitale Sicherheit Schritt für Schritt
 
 Web-App (PWA), die wenig technikaffine Menschen dabei begleitet, ihr digitales Leben sicher einzurichten.
