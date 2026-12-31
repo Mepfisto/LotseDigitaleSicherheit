@@ -29,6 +29,8 @@ export function mail(): Ansicht {
       const alle = gefunden.length === stellen.length;
       const tipp = letzte === null ? null : stellen[letzte]!;
       const letzteMail = nr === MAILS.length - 1;
+      const art = m.betreff ? 'Mail' : 'Nachricht';
+      const gleiche = MAILS.filter((x) => !x.betreff === !m.betreff);
       const suchen = richtig !== null && !m.echt;
 
       // Vor dem Urteil sehen auffällige Stellen aus wie normaler Text
@@ -40,27 +42,27 @@ export function mail(): Ansicht {
       };
       const text = (s: Stelle | string): string => (typeof s === 'string' ? s : s.text);
 
-      const titel = richtig === null ? 'Echt oder Betrug?' : m.echt ? (richtig ? 'Richtig, diese Mail ist echt' : 'Diese Mail ist echt') : richtig ? 'Richtig, das ist Betrug' : 'Vorsicht, das ist Betrug';
+      const titel = richtig === null ? 'Echt oder Betrug?' : m.echt ? (richtig ? `Richtig, diese ${art} ist echt` : `Diese ${art} ist echt`) : richtig ? 'Richtig, das ist Betrug' : 'Vorsicht, das ist Betrug';
       const einleitung =
         richtig === null
-          ? `Mail ${nr + 1} von ${MAILS.length}. ${m.lage}`
+          ? `${art} ${gleiche.indexOf(m) + 1} von ${gleiche.length}. ${m.lage}`
           : m.echt
-            ? 'Nicht jede Mail ist eine Falle. Drei Dinge sprechen für diese:'
+            ? 'Nicht alles ist eine Falle. Drei Dinge sprechen für diese:'
             : `${ZAHL[stellen.length]} Dinge stimmen nicht. Tippen Sie an, was Ihnen komisch vorkommt.`;
 
       return html`${kopf()}<main><h1>${titel}</h1><p>${einleitung}</p>
       ${richtig !== null && m.echt ? html`<ul class="striche">${m.echt.map(([t, x]) => html`<li><strong>${t}.</strong> ${x}</li>`)}</ul>` : null}
-      <article class="mail" aria-label="Übungs-Mail"><small>Übung, keine wirkliche Mail</small><div>
+      <article class="mail ${m.betreff ? '' : 'chat'}" aria-label="Übungs-${art}"><small>Übung, keine wirkliche ${art}</small><div>
       ${teil(m.adresse, html`<strong>${m.von}</strong><br>${text(m.adresse)}`)}
-      <p class="betreff">${m.betreff}</p>
+      ${m.betreff ? html`<p class="betreff">${m.betreff}</p>` : null}
       ${m.teile.map((t) => teil(t, html`${text(t)}`))}</div></article>
-      ${suchen ? html`<section class="tipp"><h2>${tipp ? tipp.titel : 'Lassen Sie sich Zeit'}</h2><p>${tipp ? tipp.warum : 'Hier kann nichts passieren. Alles in dieser Mail ist nur nachgebaut.'}</p></section>` : null}
+      ${suchen ? html`<section class="tipp"><h2>${tipp ? tipp.titel : 'Lassen Sie sich Zeit'}</h2><p>${tipp ? tipp.warum : 'Hier kann nichts passieren. Alles ist nur nachgebaut.'}</p></section>` : null}
       ${richtig !== null && m.echt ? html`<p class="kasten"><strong>Auch hier gilt:</strong> Rufen Sie unter der Nummer an, die Sie schon kennen.</p>` : null}
       <div class="unten">${
         richtig === null
           ? html`<div class="reiter viele">${knopf('urteil:echt', 'Echt', 'neben')}${knopf('urteil:betrug', 'Betrug', 'neben')}</div>`
           : alle
-            ? knopf('weiter', letzteMail ? 'Etappe abschließen' : 'Nächste Mail')
+            ? knopf('weiter', letzteMail ? 'Etappe abschließen' : MAILS[nr + 1]!.betreff ? 'Nächste Mail' : 'Weiter zur Handy-Nachricht')
             : knopf('weiter', `${gefunden.length} von ${stellen.length} gefunden. Tipp zeigen`, 'neben')
       }</div></main>`;
     },

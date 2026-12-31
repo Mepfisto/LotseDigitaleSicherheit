@@ -3,6 +3,8 @@ import { einhaengen } from '../src/ui.ts';
 import { SEITEN } from '../src/router.ts';
 import { aendern, GERAETE, lesen, MANAGER, monat, neuLaden } from '../src/store.ts';
 import { ANRUFE } from '../src/views/anruf.ts';
+import { leiste, stimme, vorleseText } from '../src/leiste.ts';
+import { monatscheck } from '../src/views/monatscheck.ts';
 import { MAILS, stellenVon } from '../src/content/mails.ts';
 import { einrichtung, M, passtNicht } from '../src/content/manager.ts';
 
@@ -72,13 +74,14 @@ describe('Etappen bis zum Leuchtfeuer', () => {
 
   it('Mail, durch Finden und durch Tipps', async () => {
     oeffne('mail');
-    expect(MAILS).toHaveLength(5);
-    expect(MAILS.filter((m) => m.echt)).toHaveLength(2);
+    expect(MAILS.filter((m) => m.betreff)).toHaveLength(5);
+    expect(MAILS.filter((m) => m.betreff && m.echt)).toHaveLength(2);
+    expect(MAILS.filter((m) => !m.betreff).map((m) => !!m.echt)).toEqual([false, true]);
     for (const [n, m] of MAILS.entries()) {
-      expect(root.textContent).toContain(`Mail ${n + 1} von 5`);
+      expect(root.textContent).toContain(n < 5 ? `Mail ${n + 1} von 5` : `Nachricht ${n - 4} von 2`);
       expect(root.querySelector('.stelle'), 'verrät vor dem Urteil nichts').toBeNull();
       await tippe(m.echt ? 'urteil:betrug' : 'urteil:echt'); // immer das falsche Urteil
-      expect(root.querySelector('h1')!.textContent).toBe(m.echt ? 'Diese Mail ist echt' : 'Vorsicht, das ist Betrug');
+      expect(root.querySelector('h1')!.textContent).toBe(m.echt ? `Diese ${m.betreff ? 'Mail' : 'Nachricht'} ist echt` : 'Vorsicht, das ist Betrug');
       if (m.echt) {
         expect(lesen().etappen).toEqual([]);
         await tippe('weiter');
@@ -220,6 +223,39 @@ it('löscht den Fortschritt erst nach Rückfrage', async () => {
   await tippe('frage');
   await tippe('ja');
   expect(lesen().etappen).toEqual([]);
+});
+
+it('fragt nur im Januar nach Umschlag und Notfallblatt', async () => {
+  einhaengen(root, monatscheck(() => new Date(2027, 0, 5)));
+  for (const i of [0, 1, 2, 3]) await tippe(`check:${i}`);
+  expect(root.querySelectorAll('.jahr .an')).toHaveLength(0);
+  await tippe('check:4');
+  expect(root.querySelectorAll('.jahr .an')).toHaveLength(1);
+  einhaengen(root, monatscheck(() => new Date(2027, 1, 5)));
+  expect(root.querySelector('[data-a="check:4"]')).toBeNull();
+});
+
+it('stellt die Schrift in drei Stufen und merkt sie sich', () => {
+  const b = [...leiste(root).querySelectorAll('button')].at(-1)!;
+  b.click();
+  b.click();
+  neuLaden();
+  expect(lesen().schrift).toBe(2);
+  expect(document.documentElement.dataset.schrift).toBe('2');
+  b.click();
+  expect(lesen().schrift).toBe(0);
+});
+
+it('liest nur mit einer deutschen Stimme auf dem Gerät vor', () => {
+  const v = (lang: string, localService: boolean, isDefault = false) => ({ lang, localService, default: isDefault }) as SpeechSynthesisVoice;
+  expect(stimme([v('de-DE', false), v('en-US', true, true)])).toBeUndefined();
+  expect(stimme([v('de-AT', true), v('de-DE', true)])!.lang).toBe('de-DE');
+  oeffne('notfall');
+  const texte = vorleseText(root);
+  expect(texte[0]).toBe('Durchatmen. Das lässt sich regeln.');
+  expect(texte).toContain('Ich habe auf einen Link getippt');
+  oeffne('');
+  expect(vorleseText(root).join(' ')).not.toContain('Impressum');
 });
 
 it('druckt das Notfallblatt, ohne nach Geheimnissen zu fragen', async () => {

@@ -1,4 +1,4 @@
-// Übungs-Mails: drei gefälschte, zwei echte. Firmen und Personen sind erfunden, .example-Adressen gibt es nicht.
+// Übungs-Mails (drei gefälschte, zwei echte) und Handy-Nachrichten (je eine). Firmen und Personen sind erfunden, .example-Adressen gibt es nicht.
 
 /** Auffällige Stelle: angezeigter Text, Überschrift und Erklärung */
 export interface Stelle {
@@ -12,7 +12,8 @@ export interface Stelle {
 export interface UebungsMail {
   von: string;
   adresse: Stelle | string;
-  betreff: string;
+  /** fehlt bei Handy-Nachrichten */
+  betreff?: string;
   /** Text ohne Auffälligkeit oder antippbare Stelle */
   teile: (string | Stelle)[];
   /** Was man wissen muss, um die Mail zu beurteilen. Bei jeder Mail nötig, sonst verrät es die echten. */
@@ -81,6 +82,27 @@ export const MAILS: readonly UebungsMail[] = [
       ['Sie passt zu Ihrer Bestellung', 'Laden, Name und Buch stimmen. Beim falschen Paket fehlte jede Angabe, worum es geht.'],
       ['Bezahlt wird im Laden', 'Es geht zwar um Geld, aber niemand will es über einen Link.'],
       ['Sie haben Zeit', 'Zwei Wochen sind kein Druck.'],
+    ],
+  },
+  {
+    von: 'Unbekannte Nummer',
+    adresse: 'Neuer Chat',
+    lage: 'Stellen Sie sich vor: Sie haben ein erwachsenes Kind.',
+    teile: [
+      { text: 'Hallo Mama, mein Handy ist kaputt. Das ist meine neue Nummer.', titel: 'Kein Name, neue Nummer', warum: 'Betrüger schicken diesen Satz an Tausende. Irgendjemand hat immer ein Kind.' },
+      { text: 'Kannst du heute noch eine Rechnung für mich überweisen?', titel: 'Es geht um Geld, und zwar sofort', warum: 'Das überwiesene Geld landet bei Fremden und ist meist verloren.' },
+      { text: 'Anrufen geht nicht, das Mikrofon ist auch kaputt.', titel: 'Die Ausrede gegen Ihren Anruf', warum: 'Rufen Sie die alte Nummer an. Geht Ihr Kind dort ran, ist der Schwindel aufgeflogen.' },
+    ],
+  },
+  {
+    von: 'Tim',
+    adresse: 'Gespeicherter Kontakt, bisheriger Chat',
+    lage: 'Stellen Sie sich vor: Ihr Enkel Tim kommt heute zum Essen.',
+    teile: ['Mein Zug hat 20 Minuten Verspätung.', 'Fangt ruhig schon mit dem Essen an!'],
+    echt: [
+      ['Der Chat ist bekannt', 'Die Nachricht steht unter Ihren früheren Nachrichten mit Tim.'],
+      ['Sie verlangt nichts', 'Kein Geld, kein Code, kein Link.'],
+      ['Sie passt zum Tag', 'Sie wissen, dass Tim unterwegs ist.'],
     ],
   },
 ];

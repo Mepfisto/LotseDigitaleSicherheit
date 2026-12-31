@@ -7,8 +7,10 @@ import { SEITEN, seite } from './router.ts';
 import { oeffnen } from './zugang.ts';
 import { beobachten } from './install.ts';
 import { neuLaden } from './store.ts';
+import { leiste } from './leiste.ts';
 
 const root = document.getElementById('app')!;
+root.before(leiste(root));
 
 // Neue Version bereit: nicht mitten in einer Übung neu laden, sondern beim nächsten Seitenwechsel.
 let neueVersion = false;

@@ -47,5 +47,6 @@ Bitte auf echten Geräten nachsehen:
 - Deutsche Menünamen beim Import in Proton Pass, Bitwarden, 1Password und LastPass
 - Android: Weg zum Autofill-Dienst (je nach Hersteller verschieden)
 - Notfallzugriff: LastPass, ob Googles Kontoinaktivität-Manager Passwörter umfasst und ob Protons Notfallzugriff Proton Pass einschließt
+- Vorlesen: deutsche Stimme auf dem Gerät, besonders unter Android
 - Drucken aus der installierten App auf dem iPhone
 - iPhone: Chrome als Passwortdienst einschalten, „Wo ist?“

@@ -9,7 +9,7 @@ export function versprechen(): Ansicht {
     titel: 'Was Lotse nie sieht',
     zeigen: () => html`<div class="versprechen"><a href="#/">Zur Karte</a><h1>Lotse zeigt den Weg. Am Steuer sind Sie.</h1><p>Diese App kann nichts an Ihrem Gerät lesen oder verändern. Sie erklärt, Sie entscheiden.</p></div>
       <main><h2>Das bekommt Lotse nie</h2><ul class="striche"><li>Passwörter, PINs und TANs</li><li>Mails, Fotos, Dateien und Kontakte</li><li>Zugriff auf Bank oder Passwortmanager</li></ul>
-      <h2>Das merkt sich Lotse</h2><p>Ihre erledigten Etappen und Haken, Ihre Geräteart, den gewählten Passwortmanager und den Erinnerungstag. Das bleibt auf diesem Gerät, ohne Konto und ohne Anmeldung.</p>
+      <h2>Das merkt sich Lotse</h2><p>Ihre erledigten Etappen und Haken, Ihre Geräteart, den gewählten Passwortmanager, den Erinnerungstag und die Schriftgröße. Das bleibt auf diesem Gerät, ohne Konto und ohne Anmeldung.</p>
       <p class="gelb"><strong>Fragt jemand im Namen von Lotse nach einem Ihrer Passwörter, ist es Betrug.</strong></p>
       <div class="unten">${stand === 'weg'
         ? html`<p role="status"><strong>Ihr Fortschritt ist gelöscht.</strong></p>`
@@ -67,9 +67,10 @@ export function datenschutz(kontakt: Kontakt | null): Ansicht {
     titel: 'Datenschutz',
     zeigen: () => html`${kopf()}<main><h1>Datenschutz</h1>
       <h2>Verantwortlich</h2>${adresse(kontakt ?? LUECKE)}
-      <h2>Was auf Ihrem Gerät bleibt</h2><p>Lotse speichert im Browser: erledigte Etappen und Haken, Geräteart, Ihre Wünsche und den gewählten Passwortmanager, den Erinnerungstag. Nichts davon wird übertragen. Sie löschen es unter „Was Lotse nie sieht“.</p><p>In der Testphase kommt ein Schlüssel hinzu, der dieses Gerät als freigeschaltet merkt, wenn Sie das wünschen. Der Zugangscode wird nur auf dem Gerät geprüft und nicht gespeichert.</p>
+      <h2>Was auf Ihrem Gerät bleibt</h2><p>Lotse speichert im Browser: erledigte Etappen und Haken, Geräteart, Ihre Wünsche und den gewählten Passwortmanager, den Erinnerungstag und die Schriftgröße. Nichts davon wird übertragen. Sie löschen es unter „Was Lotse nie sieht“.</p><p>In der Testphase kommt ein Schlüssel hinzu, der dieses Gerät als freigeschaltet merkt, wenn Sie das wünschen. Der Zugangscode wird nur auf dem Gerät geprüft und nicht gespeichert.</p>
       <h2>Aufruf der Seite</h2><p>Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Abruf verarbeitet GitHub technische Daten, darunter Ihre IP-Adresse. Einzelheiten stehen in der Datenschutzerklärung von GitHub.</p>
       <h2>Was es hier nicht gibt</h2><p>Keine Nutzerkonten, keine Werbung, keine Statistik, keine Cookies und keine Inhalte von fremden Servern.</p>
+      <h2>Vorlesen</h2><p>Lotse nutzt nur Stimmen, die nach Angabe des Browsers auf Ihrem Gerät selbst sprechen. Der Text wird dafür nicht verschickt.</p>
       <h2>Links und Kalender</h2><p>Links führen zu anderen Anbietern, etwa YouTube, Google oder den Herstellern der Passwortmanager. Erst beim Antippen erfahren diese von Ihrem Besuch. Der Link zum Google Kalender enthält nur den Termin, keine Angaben über Sie.</p>
       <h2>Ihre Rechte</h2><p>Sie können Auskunft, Berichtigung, Löschung und Einschränkung verlangen, der Verarbeitung widersprechen und sich bei einer Datenschutzaufsicht beschweren.</p></main>`,
   };

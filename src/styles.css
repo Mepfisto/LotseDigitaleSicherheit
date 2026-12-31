@@ -9,8 +9,10 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--see2); color: var(--tinte); font: 400 1.125rem/1.35 'Atkinson Hyperlegible Next', Verdana, sans-serif; }
-#app { display: flex; flex-direction: column; max-width: 30rem; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: #fff; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow-wrap: break-word; hyphens: manual; }
+html[data-schrift='1'] { font-size: 115%; }
+html[data-schrift='2'] { font-size: 130%; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; background: var(--see2); color: var(--tinte); font: 400 1.125rem/1.35 'Atkinson Hyperlegible Next', Verdana, sans-serif; }
+#app { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 30rem; margin: 0 auto; background: #fff; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow-wrap: break-word; hyphens: manual; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--tinte); }
 a:hover { color: var(--magenta); }
@@ -32,6 +34,8 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 .reihe .haupt { flex: 1 1 10rem; }
 .stapel { display: flex; flex-direction: column; gap: 0.625rem; }
 
+.leiste { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; width: 100%; max-width: 30rem; margin: 0 auto; padding: env(safe-area-inset-top) calc(1.25rem + env(safe-area-inset-right)) 0 calc(1.25rem + env(safe-area-inset-left)); background: var(--see); }
+.leiste button { min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: 1.0625rem; font-weight: 600; text-decoration: underline; }
 .kopf { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.25rem 0; }
 .kopf a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .kopf .notruf { padding: 0 1rem; border: 2px solid var(--magenta); border-radius: 1.4rem; color: var(--magenta); text-decoration: none; }
@@ -135,6 +139,9 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 .mail > div { background: #fff; border-radius: 0.75rem; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
 .mail p { padding: 0.125rem 0.75rem; font-size: 1.0625rem; }
 .mail .betreff { font-size: 1.1875rem; font-weight: 800; }
+.chat > div { background: none; padding: 0; gap: 0.5rem; }
+.chat > div > * { align-self: flex-start; max-width: 92%; padding: 0.5rem 0.875rem; border-radius: 0.25rem 1rem 1rem; background: #fff; }
+.chat > div > :first-child { align-self: stretch; max-width: none; padding: 0 0 0.25rem; background: none; }
 .mail .wie-link { font-weight: 600; text-decoration: underline; }
 .stelle { min-height: 2.75rem; padding: 0.375rem 0.625rem; border: 2px solid transparent; border-radius: 0.5rem; background: #fff; text-align: left; font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
 .stelle[aria-pressed='true'] { background: var(--gelb); }
@@ -194,10 +201,17 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 .fehler { color: var(--magenta); font-weight: 600; }
 .fehler:empty { display: none; }
 
+html:not([data-schrift='0']) #app { hyphens: auto; hyphenate-limit-chars: 14 5 5; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; overflow-wrap: anywhere; }
+.falten h2 span { min-width: 0; }
+html:not([data-schrift='0']) .rose { display: none; }
+html:not([data-schrift='0']) .st-anruf { left: 34%; }
+html:not([data-schrift='0']) .st-passwoerter { left: 24%; }
+
 @media (max-width: 22.4rem) {
   .rose { display: none; }
   .st-anruf { left: 36%; }
   .st-passwoerter { left: 27%; }
+  .leiste { padding-left: 1rem; padding-right: 1rem; }
   main { padding-left: 1rem; padding-right: 1rem; }
   .mail, .anruf, .jahr { margin: 0 -1rem; }
   .karte { padding-left: 0; padding-right: 0; }
@@ -206,10 +220,11 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 /* Gedruckt wird nur das Notfallblatt selbst */
 @media print {
   @page { margin: 18mm; }
+  html[data-schrift] { font-size: 100%; }
   body { background: #fff; font-size: 13pt; }
   #app { max-width: none; min-height: 0; }
   main { padding: 0; }
-  .kopf, .nicht-drucken { display: none; }
+  .kopf, .leiste, .nicht-drucken { display: none; }
   .blatt { border: 0; padding: 0; }
   .blatt dd { height: 11mm; }
   .nummern { flex-direction: row; gap: 8mm; }

@@ -28,11 +28,15 @@ export interface Daten {
   checks: Record<string, number[]>;
   erinnerung: Tag | null;
   hinweisZu: boolean;
+  schrift: Schrift;
   pw: PwStand;
 }
 
 const SCHLUESSEL = 'lotse-v1';
-export const CHECK_ANZAHL = 4;
+export const SCHRIFTEN = [0, 1, 2] as const;
+export type Schrift = (typeof SCHRIFTEN)[number];
+/** Punkte im Monats-Check. Im Januar kommt der jährliche Blick auf Umschlag und Notfallblatt dazu. */
+export const checkPunkte = (m: string): number[] => (m.endsWith('-01') ? [0, 1, 2, 3, 4] : [0, 1, 2, 3]);
 export const PW_SCHRITTE = 8;
 
 export const leer = (): Daten => ({
@@ -42,6 +46,7 @@ export const leer = (): Daten => ({
   checks: {},
   erinnerung: null,
   hinweisZu: false,
+  schrift: 0,
   pw: { schritt: 1, geraete: [], wuensche: [], manager: null, haken: [] },
 });
 
@@ -59,9 +64,10 @@ export function pruefen(roh: unknown): Daten {
   d.etappen = auswahl(r.etappen, ETAPPEN);
   d.extra = auswahl(r.extra, [0, 1, 2]);
   d.hinweisZu = r.hinweisZu === true;
+  d.schrift = SCHRIFTEN.find((n) => n === r.schrift) ?? 0;
   d.erinnerung = TAGE.find((t) => t === r.erinnerung) ?? null;
   for (const [monat, haken] of Object.entries(objekt(r.checks))) {
-    if (/^\d{4}-(0[1-9]|1[0-2])$/.test(monat)) d.checks[monat] = auswahl(haken, [0, 1, 2, 3]);
+    if (/^\d{4}-(0[1-9]|1[0-2])$/.test(monat)) d.checks[monat] = auswahl(haken, checkPunkte(monat));
   }
   const p = objekt(r.pw);
   d.pw.geraete = auswahl(p.geraete, GERAETE);
@@ -121,4 +127,4 @@ export function anzuenden(e: Etappe): void {
 export const umschalten = <T>(liste: T[], x: T): T[] => (liste.includes(x) ? liste.filter((y) => y !== x) : [...liste, x]);
 
 export const monat = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-export const checkFertig = (d: Daten, m: string): boolean => (d.checks[m]?.length ?? 0) === CHECK_ANZAHL;
+export const checkFertig = (d: Daten, m: string): boolean => (d.checks[m]?.length ?? 0) === checkPunkte(m).length;

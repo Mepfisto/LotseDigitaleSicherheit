@@ -39,6 +39,7 @@ npm run preview
 | --- | --- |
 | `src/views/` | die Bildschirme |
 | `src/content/manager.ts` | Passwortmanager: Eigenschaften, Vorschlag, Anleitungen je Gerät |
+| `src/leiste.ts` | Vorlesen (nur Stimmen auf dem Gerät) und Schriftgröße |
 | `src/store.ts` | einziger Zugriff auf `localStorage`, prüft alles Gelesene |
 | `src/kalender.ts` | monatlicher Termin (`.ics` und Google-Link) |
 | `src/zugang.ts`, `src/krypto.ts` | Sperrbildschirm, Ver- und Entschlüsselung |
