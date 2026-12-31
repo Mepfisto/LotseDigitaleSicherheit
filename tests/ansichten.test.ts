@@ -3,6 +3,7 @@ import { einhaengen } from '../src/ui.ts';
 import { SEITEN } from '../src/router.ts';
 import { aendern, GERAETE, lesen, MANAGER, monat, neuLaden } from '../src/store.ts';
 import { ANRUFE } from '../src/views/anruf.ts';
+import { MAILS, stellenVon } from '../src/content/mails.ts';
 import { einrichtung, M, passtNicht } from '../src/content/manager.ts';
 
 let root: HTMLElement;
@@ -71,14 +72,22 @@ describe('Etappen bis zum Leuchtfeuer', () => {
 
   it('Mail, durch Finden und durch Tipps', async () => {
     oeffne('mail');
-    await tippe('finden:c');
-    for (let i = 0; i < 3; i++) await tippe('weiter');
-    expect(lesen().etappen).toEqual([]);
-    await tippe('weiter');
+    expect(MAILS).toHaveLength(3);
+    for (const [n, m] of MAILS.entries()) {
+      expect(root.textContent).toContain(`Mail ${n + 1} von 3`);
+      const zahl = stellenVon(m).length;
+      await tippe(`finden:${zahl - 1}`);
+      expect(root.querySelector('.tipp')!.textContent).toContain(stellenVon(m).at(-1)!.warum);
+      for (let i = 1; i < zahl; i++) await tippe('weiter');
+      expect(root.querySelectorAll('.stelle[aria-pressed=false]')).toHaveLength(0);
+      expect(lesen().etappen).toEqual([]);
+      await tippe('weiter');
+    }
     expect(lesen().etappen).toEqual(['mail']);
   });
 
   it('Anrufe: richtig ist immer wortlos', async () => {
+    expect(ANRUFE).toHaveLength(3);
     for (const a of ANRUFE) {
       const richtig = a.antworten.filter((x) => x[1]);
       expect(richtig).toHaveLength(1);
@@ -87,6 +96,7 @@ describe('Etappen bis zum Leuchtfeuer', () => {
     }
     oeffne('anruf');
     for (let i = 0; i < 3; i++) {
+      expect(lesen().etappen).toEqual([]);
       await tippe(`antwort:${i % 2}`);
       await tippe('weiter');
     }
@@ -95,6 +105,10 @@ describe('Etappen bis zum Leuchtfeuer', () => {
 
   it('Extra-Schutz', async () => {
     oeffne('extra');
+    const text = root.textContent!;
+    expect(text).toContain('2-Faktor-Authentifizierung');
+    expect(text.indexOf('Passkey')).toBeLessThan(text.indexOf('Authenticator-App'));
+    expect(text.indexOf('Authenticator-App')).toBeLessThan(text.indexOf('per SMS'));
     for (const i of [0, 1, 2]) await tippe(`haken:${i}`);
     expect(lesen().etappen).toEqual(['extra']);
   });
@@ -124,7 +138,9 @@ describe('Passwörter', () => {
     await tippe(`haken:k-${m}`);
     for (const g of lesen().pw.geraete) {
       await tippe(`ansehen:${g}`);
-      expect(root.querySelector<HTMLButtonElement>('[data-a=weiter]')!.disabled).toBe(true);
+      await tippe('weiter');
+      expect(lesen().pw.schritt).toBe(5);
+      expect(root.querySelectorAll('.fehlt')).toHaveLength(einrichtung(m, g).length);
       for (let i = 0; i < einrichtung(m, g).length; i++) await tippe(`haken:e-${m}-${g}-${i}`);
     }
     await tippe('weiter');
@@ -134,6 +150,21 @@ describe('Passwörter', () => {
     await tippe('weiter');
     await tippe('weiter');
     expect(lesen().etappen).toEqual(['passwoerter']);
+  });
+
+  it('hebt fehlende Kästchen hervor, auch bei einem anderen Gerät', async () => {
+    aendern((d) => void Object.assign(d.pw, { schritt: 5, manager: 'proton', geraete: ['iphone', 'windows'], haken: [] }));
+    oeffne('passwoerter');
+    expect(root.querySelector('.fehlt')).toBeNull();
+    await tippe('weiter');
+    expect(root.querySelectorAll('.fehlt')).toHaveLength(1 + einrichtung('proton', 'iphone').length);
+    expect((document.activeElement as HTMLElement).dataset.a).toBe('haken:k-proton');
+    await tippe('haken:k-proton');
+    expect(root.querySelector('.fehlt')).toBeNull(); // Hervorhebung endet mit dem nächsten Tippen
+    for (let i = 0; i < einrichtung('proton', 'iphone').length; i++) await tippe(`haken:e-proton-iphone-${i}`);
+    await tippe('weiter');
+    expect(root.querySelector('[data-a="ansehen:windows"]')!.getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelectorAll('.fehlt')).toHaveLength(einrichtung('proton', 'windows').length);
   });
 
   it('setzt nach einer Pause an derselben Stelle fort', async () => {

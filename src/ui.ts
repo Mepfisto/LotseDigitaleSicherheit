@@ -18,8 +18,8 @@ export function html(teile: TemplateStringsArray, ...werte: unknown[]): Sicher {
   return new Sicher(teile.reduce((aus, t, i) => aus + t + (i < werte.length ? wert(werte[i]) : ''), ''));
 }
 
-/** 'oben' = neuer Abschnitt: nach oben springen und die Überschrift vorlesen lassen. */
-export type Folge = 'oben' | void;
+/** 'oben' = neuer Abschnitt: nach oben springen und die Überschrift vorlesen lassen. 'fehlt' = zum ersten offenen Kästchen gehen. */
+export type Folge = 'oben' | 'fehlt' | void;
 
 export interface Ansicht {
   titel: string;
@@ -30,6 +30,12 @@ export interface Ansicht {
 export function ansage(text: string): void {
   const el = document.getElementById('ansage');
   if (el) el.textContent = text;
+}
+
+function zumFehlenden(root: HTMLElement): void {
+  const el = root.querySelector<HTMLElement>('.fehlt');
+  el?.querySelector('input')?.focus({ preventScroll: true });
+  el?.scrollIntoView?.({ block: 'nearest' });
 }
 
 function nachOben(root: HTMLElement): void {
@@ -51,6 +57,7 @@ export function einhaengen(root: HTMLElement, a: Ansicht, fokus = true): void {
     const folge = await a.aktionen?.[name!]?.(rest.join(':'));
     malen();
     if (folge === 'oben') nachOben(root);
+    else if (folge === 'fehlt') zumFehlenden(root);
     else root.querySelector<HTMLElement>(`[data-a="${CSS.escape(ruf)}"]`)?.focus({ preventScroll: true });
   };
   const ziel = (e: Event): HTMLElement | null => (e.target as Element).closest<HTMLElement>('[data-a]');
@@ -76,8 +83,8 @@ export const knopf = (a: string, text: string, klasse = 'haupt', aus = false): S
 export const wahl = (a: string, text: unknown, an: boolean, klasse = ''): Sicher =>
   html`<button type="button" class="wahl ${klasse}" data-a="${a}" aria-pressed="${an ? 'true' : 'false'}">${text}</button>`;
 
-export const haken = (a: string, an: boolean, inhalt: Sicher): Sicher =>
-  html`<label class="haken"><input type="checkbox" data-a="${a}"${an ? new Sicher(' checked') : ''}><span>${inhalt}</span></label>`;
+export const haken = (a: string, an: boolean, inhalt: Sicher, fehlt = false): Sicher =>
+  html`<label class="haken${fehlt ? ' fehlt' : ''}"><input type="checkbox" data-a="${a}"${an ? new Sicher(' checked') : ''}><span>${inhalt}</span></label>`;
 
 export const extern = (url: string, text: string, klasse = ''): Sicher => {
   const host = new URL(url).hostname.replace(/^www\./, '');

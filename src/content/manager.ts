@@ -205,7 +205,7 @@ export function einrichtung(id: ManagerId, g: Geraet): string[] {
         '„Chrome“ einschalten.',
       ];
     return [
-      'Chrome öffnen. Fehlt es, laden Sie es nur von der Google-Seite unten.',
+      'Chrome öffnen. Fehlt es, laden Sie es nur von der Google-Seite oben.',
       'Oben rechts auf das Profilbild klicken und mit Ihrem Google-Konto anmelden.',
       'Drei Punkte, „Passwörter und Autofill“, dann „Google Passwortmanager“. Erscheint Ihre Liste, ist alles bereit.',
     ];
@@ -225,7 +225,7 @@ export function einrichtung(id: ManagerId, g: Geraet): string[] {
       `${n} als bevorzugten Dienst auswählen.`,
     ];
   if (id === 'lastpass' && g === 'linux') return ['LastPass bietet auf Linux keine eigene App, die wir bestätigen konnten. Nutzen Sie die Erweiterung im Browser.', ...erweiterung(n)];
-  return [`${n} von der offiziellen Seite unten laden und installieren.`, 'Die App öffnen und anmelden.', ...erweiterung(n)];
+  return [`${n} von der offiziellen Seite oben laden und installieren.`, 'Die App öffnen und anmelden.', ...erweiterung(n)];
 }
 
 export interface Quelle {

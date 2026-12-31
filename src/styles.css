@@ -2,6 +2,7 @@
   --tinte: #14273a;
   --magenta: #a01e63;
   --gelb: #f9cf4f;
+  --gruen: #2e8b57;
   --see: #e9f3f8;
   --see2: #cbe1ed;
   --linie: #9dbfd1;
@@ -15,9 +16,10 @@ a { color: var(--tinte); }
 a:hover { color: var(--magenta); }
 :focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 h1:focus { outline: none; }
-h1, h2, p, ol, ul, figure { margin: 0; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
 h1 { font-size: 1.75rem; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
 h2 { font-size: 1.25rem; line-height: 1.2; font-weight: 800; }
+h3 { font-size: 1.125rem; line-height: 1.2; font-weight: 800; }
 strong { font-weight: 800; }
 small { font-size: 1rem; }
 .klein { font-size: 1.0625rem; }
@@ -39,7 +41,7 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 .knopf.haupt { background: var(--tinte); color: #fff; }
 .knopf.rot { background: var(--magenta); border-color: var(--magenta); color: #fff; font-weight: 800; }
 .knopf.text { min-height: 2.75rem; border: 0; background: none; text-decoration: underline; font-size: 1.0625rem; }
-.knopf:disabled { background: #d9e1e6; border-color: #d9e1e6; color: #4a5a68; cursor: default; }
+.knopf:disabled, .knopf.zu { background: #d9e1e6; border-color: #d9e1e6; color: #4a5a68; cursor: default; }
 .wahl { min-height: 3.375rem; padding: 0.625rem 1rem; border: 2px solid var(--tinte); border-radius: 0.75rem; background: #fff; text-align: left; font-size: 1.1875rem; line-height: 1.3; font-weight: 600; }
 .wahl[aria-pressed='true'] { background: var(--tinte); color: #fff; }
 .wahl small, .wahl strong { display: block; }
@@ -51,6 +53,10 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 
 .haken { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1.5px solid var(--linie); cursor: pointer; }
 .haken input { flex-shrink: 0; width: 1.75rem; height: 1.75rem; margin: 0; accent-color: var(--tinte); }
+.haken.fehlt { scroll-margin-block: 6rem; }
+.haken.fehlt input { border-radius: 4px; outline: 3px solid var(--magenta); outline-offset: 1px; animation: fehlt 0.9s ease-in-out 3; }
+@keyframes fehlt { 50% { box-shadow: 0 0 0 10px rgb(160 30 99 / 30%); } }
+@media (prefers-reduced-motion: reduce) { .haken.fehlt input { animation: none; } }
 .extern { display: flex; flex-direction: column; gap: 0.125rem; }
 .extern a:not(.knopf) { padding: 0.625rem 0 0.25rem; color: var(--magenta); font-weight: 800; }
 .kasten { padding: 0.875rem 1rem; background: var(--see); border-radius: 0.875rem; }
@@ -107,8 +113,8 @@ main { flex: 1; display: flex; flex-direction: column; gap: 1rem; padding: 1rem 
 .fortschritt div span { flex: 1; height: 8px; border-radius: 4px; background: var(--see2); }
 .fortschritt .voll { background: var(--magenta); }
 .gruende { list-style: none; padding: 0; }
-.gruende li { padding: 0.5rem 0 0.5rem 0.875rem; margin-bottom: 0.375rem; border-left: 6px solid var(--gelb); }
-.gruende .teils { border-color: var(--linie); }
+.gruende li { padding: 0.5rem 0 0.5rem 0.875rem; margin-bottom: 0.375rem; border-left: 6px solid var(--gruen); }
+.gruende .teils { border-color: var(--gelb); }
 .gruende .nein { border-color: var(--magenta); }
 .beispiel { padding: 0.625rem 1rem; background: var(--see2); border-radius: 0.875rem; }
 .beispiel p { font-size: 1.5rem; line-height: 1.3; font-weight: 800; }

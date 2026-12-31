@@ -21,6 +21,8 @@ Geprüft Ende Dezember 2026. Menüs ändern sich, daher etwa halbjährlich erneu
 | Proton Pass: Einrichtung unter Android | https://proton.me/de/support/pass-setup-android |
 | LastPass: Diebstahl 2022 | https://blog.lastpass.com/posts/2022/12/notice-of-recent-security-incident |
 | BSI und Verbraucherzentrale NRW, Dezember 2025 | https://www.verbraucherzentrale.nrw/wissen/digitale-welt/apps-und-software/10-passwortmanager-im-vergleich-113439 |
+| 2-Faktor-Methoden im Vergleich (BSI) | https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Zwei-Faktor-Authentisierung/Bewertung-2FA-Verfahren/bewertung-2fa-verfahren_node.html |
+| Datenlecks prüfen | https://ilc.hpi.de/, https://haveibeenpwned.com/ |
 | Sperr-Notruf 116 116 | https://www.sperr-notruf.de/ |
 | Video von c't 3003 (nur Beschreibung gelesen) | https://www.heise.de/news/Mein-Umzug-auf-einen-neuen-Passwort-Manager-Open-Source-11474408.html |
 

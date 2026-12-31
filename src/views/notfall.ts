@@ -2,7 +2,7 @@ import { html, knopf, schritte, type Ansicht } from '../ui.ts';
 
 const C = [
   { name: 'Ich habe auf einen Link getippt', geld: false, s: ['Die Seite schließen und nichts eingeben.', 'Nichts installieren, auch wenn ein Fenster dazu drängt.', 'Etwas heruntergeladen? Nicht öffnen, sondern löschen.', 'Haben Sie nichts eingegeben, ist meist nichts passiert.'] },
-  { name: 'Ich habe ein Passwort eingegeben', geld: false, s: ['Das Passwort sofort beim echten Anbieter ändern.', 'Überall ändern, wo Sie dasselbe benutzen.', 'Dort alle fremden Geräte abmelden.', 'Die zweite Sicherung einschalten.'] },
+  { name: 'Ich habe ein Passwort eingegeben', geld: false, s: ['Das Passwort sofort beim echten Anbieter ändern.', 'Überall ändern, wo Sie dasselbe benutzen.', 'Dort alle fremden Geräte abmelden.', 'Die 2-Faktor-Authentifizierung einschalten.'] },
   { name: 'Ich habe Bankdaten oder eine TAN genannt', geld: true, s: ['Sofort Karte und Online-Banking sperren lassen.', 'Die Bank anrufen, mit der Nummer von der Karte.', 'Kontobewegungen prüfen und Abbuchungen melden.', 'Anzeige bei der Polizei erstatten.'] },
   { name: 'Jemand hatte Zugriff auf mein Gerät', geld: true, s: ['WLAN ausschalten oder das Kabel ziehen.', 'Von einem anderen Gerät aus Passwörter ändern, zuerst E-Mail und Bank.', 'Bank anrufen und Zugang sperren lassen.', 'Das Gerät von einer Fachkraft prüfen lassen, bevor es wieder online geht.'] },
 ];

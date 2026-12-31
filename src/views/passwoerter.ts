@@ -21,6 +21,7 @@ export function passwoerter(): Ansicht {
   let geraet: Geraet | null = null;
   let quelle = 'chrome';
   let fertig = false;
+  let zeigeFehlende = false; // gilt nur für das nächste Zeichnen
 
   const pw = () => lesen().pw;
   const mgr = () => M[pw().manager ?? 'proton'];
@@ -38,11 +39,14 @@ export function passwoerter(): Ansicht {
   };
   const umzugIds = () => umzug().map((_, i) => `u-${quelle}-${mgr().id}-${i}`);
 
+  const alleHaken = (): string[] =>
+    pw().schritt === 5 ? [kontoId(), ...pw().geraete.flatMap(einrichtIds)] : pw().schritt === 6 ? umzugIds() : [];
+  const kasten = (h: string, text: string): Sicher => haken(`haken:${h}`, hat(h), html`${text}`, zeigeFehlende && !hat(h));
+
   const sperre = (): string | null => {
     const p = pw();
     if (p.schritt === 1 && !p.geraete.length) return 'Erst ein Gerät wählen';
-    if (p.schritt === 5 && !(hat(kontoId()) && p.geraete.every((g) => einrichtIds(g).every(hat)))) return 'Erst alles abhaken';
-    if (p.schritt === 6 && !umzugIds().every(hat)) return 'Erst alles abhaken';
+    if (!alleHaken().every(hat)) return 'Erst alles abhaken';
     return null;
   };
 
@@ -116,11 +120,11 @@ export function passwoerter(): Ansicht {
     return html`
     <h1>${m.name} einrichten</h1>
     <h2>Zuerst das Konto</h2>
-    ${haken(`haken:${kontoId()}`, hat(kontoId()), html`${m.konto}`)}
+    ${kasten(kontoId(), m.konto)}
     ${extern(m.laden, m.id === 'apple' ? 'Anleitung bei Apple' : `${m.name}: offizielle Seite`)}
     <h2>Dann jedes Gerät</h2>
     <div class="reiter viele" role="group" aria-label="Gerät wählen">${pw().geraete.map((x) => wahl(`ansehen:${x}`, html`${GERAET_NAME[x]}${einrichtIds(x).every(hat) ? html`<small>Erledigt</small>` : null}`, x === g))}</div>
-    <div>${einrichtung(m.id, g).map((t, i) => haken(`haken:${einrichtIds(g)[i]}`, hat(einrichtIds(g)[i]!), html`${t}`))}</div>
+    <div>${einrichtung(m.id, g).map((t, i) => kasten(einrichtIds(g)[i]!, t))}</div>
     <p class="wichtig"><strong>Nie über Werbung oder Mail-Links laden.</strong> Nur aus dem App Store, dem Play Store oder von der Seite oben.</p>`;
   };
 
@@ -128,7 +132,7 @@ export function passwoerter(): Ansicht {
     <h1>Alte Passwörter umziehen</h1>
     <p>Am Computer geht es am leichtesten. Wo sind Ihre Passwörter heute?</p>
     <div class="reiter viele" role="group" aria-label="Bisheriger Ort">${QUELLEN.map((q) => wahl(`quelle:${q.id}`, q.name, q.id === quelle))}</div>
-    <div>${umzug().map((t, i) => haken(`haken:${umzugIds()[i]}`, hat(umzugIds()[i]!), html`${t}`))}</div>`;
+    <div>${umzug().map((t, i) => kasten(umzugIds()[i]!, t))}</div>`;
 
   const s7 = () => html`
     <h1>Doppelte Passwörter finden</h1>
@@ -142,8 +146,13 @@ export function passwoerter(): Ansicht {
   const s8 = () => html`
     <h1>Ist etwas von Ihnen im Umlauf?</h1>
     <p>Bei Einbrüchen in Firmen werden Zugangsdaten gestohlen. So erfahren Sie, ob Ihre dabei sind.</p>
-    ${schritte(['Den Identity Leak Checker des Hasso-Plattner-Instituts öffnen.', 'Ihre Mail-Adresse eintragen. Ein Passwort gehört dort nicht hinein.', 'Das Ergebnis kommt per Mail an diese Adresse.'])}
+    ${schritte(['Eine der beiden Seiten öffnen. Am besten nacheinander beide, denn jede kennt andere Fälle.', 'Nur Ihre Mail-Adresse eintragen, nie ein Passwort.', 'Das Ergebnis ansehen.'])}
+    <h2>Identity Leak Checker</h2>
+    <p>Vom Hasso-Plattner-Institut, auf Deutsch. Das Ergebnis kommt per Mail.</p>
     ${extern('https://ilc.hpi.de/', 'Identity Leak Checker öffnen')}
+    <h2>Have I Been Pwned</h2>
+    <p>Auf Englisch. Das Ergebnis steht direkt auf der Seite: „Good news“ heißt nichts gefunden, „pwned“ heißt Treffer.</p>
+    ${extern('https://haveibeenpwned.com/', 'Have I Been Pwned öffnen')}
     <div class="kasten"><h2>Treffer? Ruhig bleiben.</h2><p>Das ist häufig und lässt sich beheben: Passwort bei diesem Dienst ändern, und überall, wo Sie dasselbe benutzt haben.</p></div>`;
 
   const weiterText = (): string => {
@@ -163,11 +172,14 @@ export function passwoerter(): Ansicht {
       );
     const s = pw().schritt;
     const zu = sperre();
-    return html`${kopf()}
+    const hakenFehlen = s === 5 || s === 6; // Knopf bleibt antippbar und zeigt, was fehlt
+    const seite = html`${kopf()}
       <div class="fortschritt"><div aria-hidden="true">${Array.from({ length: PW_SCHRITTE }, (_, i) => html`<span class="${i < s ? 'voll' : ''}"></span>`)}</div>Passwörter, Schritt ${s} von ${PW_SCHRITTE}</div>
       <main>${[s1, s2, s3, s4, s5, s6, s7, s8][s - 1]!()}
-      <div class="unten reihe">${s > 1 ? knopf('zurueck', 'Zurück', 'neben') : null}${knopf('weiter', zu ?? weiterText(), 'haupt', !!zu)}</div>
+      <div class="unten reihe">${s > 1 ? knopf('zurueck', 'Zurück', 'neben') : null}${knopf('weiter', zu ?? weiterText(), zu ? 'haupt zu' : 'haupt', !!zu && !hakenFehlen)}</div>
       ${s > 1 ? html`<p class="klein">Pause? Lotse merkt sich, wo Sie waren.</p>` : null}</main>`;
+    zeigeFehlende = false;
+    return seite;
   };
 
   const setze = (n: number) => aendern((d) => void (d.pw.schritt = n));
@@ -216,7 +228,16 @@ export function passwoerter(): Ansicht {
       },
       weiter: () => {
         const s = pw().schritt;
-        if (sperre()) return;
+        if (sperre()) {
+          const offen = alleHaken().filter((h) => !hat(h));
+          if (!offen.length) return;
+          // Fehlt nur noch etwas bei einem anderen Gerät, dorthin wechseln
+          if (s === 5 && !offen.includes(kontoId()) && einrichtIds(aktGeraet()).every(hat))
+            geraet = pw().geraete.find((g) => !einrichtIds(g).every(hat)) ?? geraet;
+          zeigeFehlende = true;
+          ansage(offen.length === 1 ? 'Ein Kästchen fehlt noch.' : `${offen.length} Kästchen fehlen noch.`);
+          return 'fehlt';
+        }
         if (s === 4 && tab < 2) {
           tab += 1;
           return 'oben';

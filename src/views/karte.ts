@@ -5,9 +5,9 @@ import { istInstalliert } from '../install.ts';
 const STATIONEN: { id: Etappe; name: string; min: string; text: string }[] = [
   { id: 'updates', name: 'Updates', min: '5 Min.', text: 'Ihr Gerät hält sich danach selbst aktuell.' },
   { id: 'passwoerter', name: 'Passwörter', min: '45 Min.', text: 'Danach merken Sie sich nur noch ein einziges. Pausen sind jederzeit möglich.' },
-  { id: 'mail', name: 'Mails', min: '5 Min.', text: 'Üben Sie an einem Beispiel, bevor es ernst wird.' },
+  { id: 'mail', name: 'Mails', min: '5 Min.', text: 'Üben Sie an drei Beispielen, bevor es ernst wird.' },
   { id: 'anruf', name: 'Anrufe', min: '5 Min.', text: 'Drei Probe-Anrufe, bei denen nichts passieren kann.' },
-  { id: 'extra', name: 'Extra-Schutz', min: '15 Min.', text: 'Zweite Sicherung, Kopien und Bildschirmsperre.' },
+  { id: 'extra', name: 'Extra-Schutz', min: '15 Min.', text: '2-Faktor-Authentifizierung, Kopien und Bildschirmsperre.' },
 ];
 
 const SEEKARTE = new Sicher(`<svg class="see" aria-hidden="true" viewBox="0 0 390 376" preserveAspectRatio="none">

@@ -23,11 +23,11 @@ export function anruf(): Ansicht {
       const c = ANRUFE[i];
       if (!c)
         return abschluss('Anrufe', html`<p class="gross">Nichts sagen, einfach auflegen. Das ist nicht unhöflich.</p><p>Schon wenige Worte können reichen, um Ihre Stimme per KI nachzuahmen. Rufen Sie danach selbst an, unter einer Nummer, die Sie schon kennen.</p><h2>Ein Familienwort vereinbaren</h2><p>Wählen Sie mit Ihrer Familie ein Wort, das nur Sie kennen. Fragen Sie erst danach, wenn Sie selbst angerufen haben.</p>`);
-      return html`${kopf()}<main><h1>Was tun Sie jetzt?</h1><p>Probe-Anruf ${i + 1} von 3. Es klingelt nicht wirklich.</p>
+      return html`${kopf()}<main><h1>Was tun Sie jetzt?</h1><p>Probe-Anruf ${i + 1} von ${ANRUFE.length}. Es klingelt nicht wirklich.</p>
       <section class="anruf" aria-label="Probe-Anruf"><div><svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#F9CF4F"/><path d="M18 14l5 0 2.5 7-3.5 2.5a17 17 0 0 0 7 7l2.5-3.5 7 2.5v5a3 3 0 0 1-3 3A21 21 0 0 1 15 17a3 3 0 0 1 3-3z" fill="#14273A"/></svg><p><strong>${c.wer}</strong><small>${c.display}</small></p></div><p>${c.satz}</p></section>
       ${wahl === null
         ? html`<h2>Ihre Reaktion</h2><div class="stapel">${c.antworten.map(([t], n) => html`<button type="button" class="wahl" data-a="antwort:${n}">${t}</button>`)}</div>`
-        : html`<h1 class="urteil">${wahl ? 'Genau richtig' : 'Darauf fallen viele herein. Gut, dass es nur eine Übung war.'}</h1><p>${c.warum}</p><p class="kasten"><strong>Merksatz:</strong> ${c.merk}</p><div class="unten">${knopf('weiter', i === 2 ? 'Etappe abschließen' : 'Nächster Anruf')}</div>`}
+        : html`<h1 class="urteil">${wahl ? 'Genau richtig' : 'Darauf fallen viele herein. Gut, dass es nur eine Übung war.'}</h1><p>${c.warum}</p><p class="kasten"><strong>Merksatz:</strong> ${c.merk}</p><div class="unten">${knopf('weiter', i === ANRUFE.length - 1 ? 'Etappe abschließen' : 'Nächster Anruf')}</div>`}
       </main>`;
     },
     aktionen: {
@@ -35,7 +35,7 @@ export function anruf(): Ansicht {
         wahl = ANRUFE[i]!.antworten[Number(n)]![1];
       },
       weiter: () => {
-        if (i === 2) anzuenden('anruf');
+        if (i === ANRUFE.length - 1) anzuenden('anruf');
         i += 1;
         wahl = null;
         return 'oben';
